@@ -1,0 +1,97 @@
+.section-navigation {
+  position: fixed;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 50;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+
+.section-navigation--visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* The card shows only on wide screens. */
+@media (max-width: 899px) {
+  .section-navigation { display: none; }
+}
+
+.section-navigation__card {
+  display: flex;
+  flex-direction: column;
+  min-width: 148px;
+  background: var(--glass-soft);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border2);
+  border-radius: 13px;
+  overflow: hidden;
+}
+
+.section-navigation__row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border: none;
+  cursor: pointer;
+  font-family: 'Sora', sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.25px;
+  text-align: left;
+  white-space: nowrap;
+  transition: color 0.2s, background 0.2s;
+  background: transparent;
+  color: var(--label);
+}
+
+.section-navigation__row--previous {
+  border-bottom: 1px solid var(--border2);
+}
+
+.section-navigation__row:hover {
+  background: rgba(244,206,219,0.1);
+  color: var(--accent-text);
+}
+
+.section-navigation__empty-row {
+  height: 37px;
+}
+
+.section-navigation__empty-row--top {
+  border-bottom: 1px solid var(--border2);
+}
+
+.section-navigation__current {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border2);
+}
+
+.section-navigation__current--last {
+  border-bottom: none;
+}
+
+.section-navigation__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-text);
+  flex-shrink: 0;
+  box-shadow: 0 0 7px var(--accent-text);
+}
+
+.section-navigation__current-label {
+  font-family: 'Sora', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.25px;
+  color: var(--text);
+  white-space: nowrap;
+}

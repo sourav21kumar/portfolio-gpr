@@ -1,0 +1,38 @@
+<footer class="site-footer" [style.background]="palette().background">
+  <!-- Ambient glow -->
+  <div class="site-footer__ambient" [style.background]="palette().ambient"></div>
+
+  <app-connect-section [palette]="palette()" />
+
+  <!-- Lotus divider -->
+  <div class="site-footer__divider">
+    <div class="site-footer__divider-line" [style.background]="'linear-gradient(90deg, transparent, ' + palette().dividerLeft + ')'"></div>
+    <svg viewBox="0 0 240 160" width="64" height="43" class="site-footer__lotus" [style.opacity]="themeService.isLightTheme() ? 0.28 : 0.38">
+      <defs>
+        <linearGradient id="fp-petal" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" [attr.stop-color]="themeService.isLightTheme() ? '#8a4060' : '#ffffff'" stop-opacity="0.9" />
+          <stop offset="100%" [attr.stop-color]="themeService.isLightTheme() ? '#c88090' : '#ffc6db'" stop-opacity="0.14" />
+        </linearGradient>
+      </defs>
+      @for (transform of outerPetalTransforms; track $index) {
+        <path d="M120 95 C108 70 108 38 120 14 C132 38 132 70 120 95 Z" fill="url(#fp-petal)" [attr.transform]="transform" />
+      }
+      @for (transform of innerPetalTransforms; track $index) {
+        <path d="M120 95 C113 78 113 58 120 42 C127 58 127 78 120 95 Z" fill="url(#fp-petal)" [attr.transform]="transform" opacity="0.62" />
+      }
+      <circle cx="120" cy="95" r="7" [attr.fill]="themeService.isLightTheme() ? 'rgba(138,64,96,0.25)' : 'rgba(255,255,255,0.62)'" />
+      <circle cx="120" cy="95" r="3" [attr.fill]="themeService.isLightTheme() ? '#c88090' : '#ffd0e0'" />
+    </svg>
+    <div class="site-footer__divider-line" [style.background]="'linear-gradient(90deg, ' + palette().dividerRight + ', transparent)'"></div>
+  </div>
+
+  <!-- Copyright -->
+  <div class="site-footer__copyright" data-stem-avoid="text">
+    <p class="site-footer__credit" [style.color]="palette().credit">Made with love and dedication by Gayani <span class="site-footer__heart">♥</span></p>
+    <p class="site-footer__year" [style.color]="palette().year">© {{ year }} · All rights reserved</p>
+  </div>
+
+  @if (!isCreatorMode()) {
+    <app-pond-scene />
+  }
+</footer>

@@ -1,0 +1,8 @@
+<app-grain-overlay position="fixed" [zIndex]="3" [opacity]="0.062" blendMode="screen" />
+@if (modeService.isDeveloperMode() && !themeService.isLightTheme()) {
+  <div class="ambient-orbs">
+    <div class="ambient-orbs__orb ambient-orbs__orb--top"></div>
+    <div class="ambient-orbs__orb ambient-orbs__orb--bottom"></div>
+    <div class="ambient-orbs__orb ambient-orbs__orb--side"></div>
+  </div>
+}

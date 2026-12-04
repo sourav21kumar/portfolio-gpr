@@ -1,0 +1,84 @@
+.connect-section {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 52px clamp(24px, 7vw, 72px) 56px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+.connect-section__label {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+.connect-section__heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(36px, 5.5vw, 60px);
+  line-height: 1.06;
+  letter-spacing: -.4px;
+  margin: 0 0 20px;
+}
+.connect-section__highlight {
+  display: inline-block;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+.connect-section__body {
+  font-family: 'Sora', system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.75;
+  max-width: 720px;
+  margin: 0 auto 52px;
+  text-wrap: balance;
+}
+
+/* ── Connect pills ────────────────────────────────────────────────── */
+.cn-links {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
+}
+.cn-pill {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  padding: 10px 18px; border-radius: 999px;
+  font-family: 'Sora', system-ui, sans-serif; font-size: 14px; font-weight: 500; line-height: 1.2;
+  color: var(--connect-chip-text); text-decoration: none;
+  background: var(--connect-chip-bg); border: 1px solid var(--connect-chip-border);
+  transition: transform .2s ease, border-color .2s ease, background-color .2s ease, box-shadow .2s ease, color .2s ease;
+}
+.cn-icon { display: inline-flex; color: var(--connect-icon); transition: color .2s ease; }
+.cn-icon svg { width: 18px; height: 18px; }
+.cn-pill:hover, .cn-pill:focus-visible {
+  transform: translateY(-2px);
+  color: var(--text);
+  background: var(--connect-chip-bg-hover);
+  border-color: var(--connect-chip-border-hover);
+  box-shadow: var(--connect-shadow-hover);
+}
+.cn-pill:hover .cn-icon, .cn-pill:focus-visible .cn-icon { color: var(--brand-dark); }
+[data-theme="light"] .cn-pill:hover .cn-icon,
+[data-theme="light"] .cn-pill:focus-visible .cn-icon { color: var(--brand-light); }
+.cn-pill:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+
+@media (max-width: 479px) {
+  .cn-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 360px; margin: 0 auto; }
+  .cn-pill { width: 100%; min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cn-pill { transition: border-color .2s ease, background-color .2s ease, color .2s ease; }
+  .cn-pill:hover, .cn-pill:focus-visible { transform: none; }
+}
+
+/* ── Connect pills in Creator Mode: LinkedIn uses a lighter blue in dark ── */
+[data-mode="creator"]:not([data-theme="light"]) .cn-pill:hover .cn-icon,
+[data-mode="creator"]:not([data-theme="light"]) .cn-pill:focus-visible .cn-icon {
+  color: var(--brand-creator-dark, var(--brand-dark));
+}
+[data-mode="creator"] .cn-pill:hover, [data-mode="creator"] .cn-pill:focus-visible { border-color: var(--accent); }

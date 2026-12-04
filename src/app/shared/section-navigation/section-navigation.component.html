@@ -1,0 +1,27 @@
+<div class="section-navigation" [class.section-navigation--visible]="isVisible()">
+  <div class="section-navigation__card">
+    @if (previousSection(); as previous) {
+      <button type="button" class="section-navigation__row section-navigation__row--previous" (click)="scrollToSection(previous)">
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="18 15 12 9 6 15" />
+        </svg> {{ previous.label }}</button>
+    } @else {
+      <!-- The empty top row keeps the card height when the first section is active. -->
+      <div class="section-navigation__empty-row section-navigation__empty-row--top"></div>
+    }
+
+    <div class="section-navigation__current" [class.section-navigation__current--last]="!nextSection()">
+      <span class="section-navigation__dot"></span>
+      <span class="section-navigation__current-label">{{ currentSection().label }}</span>
+    </div>
+
+    @if (nextSection(); as next) {
+      <button type="button" class="section-navigation__row" (click)="scrollToSection(next)">
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9" />
+        </svg> {{ next.label }}</button>
+    } @else {
+      <div class="section-navigation__empty-row"></div>
+    }
+  </div>
+</div>

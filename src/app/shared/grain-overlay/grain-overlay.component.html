@@ -1,0 +1,11 @@
+@if (grainUrl(); as url) {
+  <div
+    class="grain-overlay"
+    aria-hidden="true"
+    [style.position]="position()"
+    [style.background-image]="'url(' + url + ')'"
+    [style.opacity]="opacity()"
+    [style.mix-blend-mode]="blendMode()"
+    [style.z-index]="zIndex()"
+  ></div>
+}

@@ -1,0 +1,68 @@
+/* Creator to developer loader */
+.dll {
+  --loader-bg: radial-gradient(60% 50% at 50% 45%, #2c2530 0%, #1a171b 55%, #121012 100%);
+  --loader-stroke-a: #ffd9ec; --loader-stroke-b: #bff3d6;
+  --loader-glow: rgba(255,214,236,.75); --loader-glow-2: rgba(170,240,205,.45);
+  --loader-halo: radial-gradient(circle, rgba(255,225,242,.30) 0%, rgba(190,240,215,.12) 35%, transparent 65%);
+  --loader-fill: rgba(255,230,244,.14);
+  --loader-text: #eafff2; --loader-text-glow: 0 0 10px rgba(170,240,205,.8);
+  --loader-track: rgba(255,255,255,.10); --loader-bar: linear-gradient(90deg, #ffd9ec, #bff3d6);
+  --loader-particle: 255,240,248;
+  --loader-halo-size: 520px;
+  --loader-breathe: 2.4s;
+  --loader-cursor-blink: .8s;
+
+  position: fixed; inset: 0; z-index: 300; overflow: hidden;
+  display: grid; place-items: center;
+  background: var(--loader-bg); opacity: 0;
+}
+[data-theme="light"] .dll {
+  --loader-bg: radial-gradient(60% 50% at 50% 45%, #fff4f9 0%, #fbeef4 55%, #f5eef2 100%);
+  --loader-stroke-a: #d877a8; --loader-stroke-b: #4e8a66;
+  --loader-glow: rgba(216,119,168,.45); --loader-glow-2: rgba(78,138,102,.25);
+  --loader-halo: radial-gradient(circle, rgba(255,200,226,.55) 0%, rgba(255,236,200,.30) 35%, transparent 65%);
+  --loader-fill: rgba(216,119,168,.10);
+  --loader-text: #3f7a58; --loader-text-glow: 0 0 8px rgba(255,255,255,.9);
+  --loader-track: rgba(120,60,90,.12); --loader-bar: linear-gradient(90deg, #d877a8, #4e8a66);
+  --loader-particle: 216,119,168;
+}
+.dll-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.dll-halo {
+  position: absolute; left: 50%; top: 46%;
+  width: min(var(--loader-halo-size), 120vw); aspect-ratio: 1; margin: 0; border-radius: 50%;
+  translate: -50% -50%;
+  background: var(--loader-halo); filter: blur(6px); pointer-events: none;
+  animation: dll-breathe var(--loader-breathe) ease-in-out infinite;
+}
+@keyframes dll-breathe {
+  0%, 100% { transform: scale(.92); opacity: .8; }
+  50%      { transform: scale(1.06); opacity: 1; }
+}
+.dll-stage { position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: -4vh; }
+.dll-lotus {
+  display: block; overflow: visible;
+  filter: drop-shadow(0 0 6px var(--loader-glow)) drop-shadow(0 0 18px var(--loader-glow-2));
+}
+.dll-petal, .dll-water {
+  stroke: url(#dll-lg); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  transform-box: view-box; transform-origin: 60px 86px;
+}
+.dll-petal { fill: var(--loader-fill); fill-opacity: 0; }
+.dll-water { fill: none; stroke-width: 2.2; }
+.dll-br {
+  font-family: 'JetBrains Mono', monospace; font-size: 24px; fill: var(--loader-stroke-b);
+  opacity: 0; transform-box: fill-box;
+}
+.dll-term {
+  margin: 0; min-height: 1.4em; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .02em;
+  color: var(--loader-text); text-shadow: var(--loader-text-glow); white-space: pre;
+}
+.dll-cursor {
+  display: inline-block; width: .6em; height: 1.05em; margin-left: 2px; vertical-align: -.15em;
+  background: var(--loader-text); box-shadow: var(--loader-text-glow);
+  animation: dll-blink var(--loader-cursor-blink) steps(1) infinite;
+}
+@keyframes dll-blink { 50% { opacity: 0; } }
+.dll-track { width: 170px; height: 2px; border-radius: 2px; background: var(--loader-track); overflow: hidden; }
+.dll-bar { width: 100%; height: 100%; background: var(--loader-bar); transform: scaleX(0); transform-origin: left center; }
+

@@ -1,4 +1,11 @@
 <div class="app-frame" [attr.data-theme]="themeService.selectedTheme()" [attr.data-mode]="modeService.currentMode()">
+  <app-ambient-background />
   <app-site-header />
   <router-outlet />
+  @if (modeService.loaderTarget() === 'creator') {
+    <app-photo-slideshow />
+  }
+  @if (modeService.loaderTarget() === 'developer') {
+    <app-developer-loader (covered)="modeService.openDeveloperMode()" (finished)="modeService.removeDeveloperLoader()" />
+  }
 </div>

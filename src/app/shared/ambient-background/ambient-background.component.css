@@ -1,0 +1,33 @@
+/* Soft glow orbs that give developer mode depth */
+.ambient-orbs {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  opacity: var(--ambient-op, 1);
+  transition: opacity 0.8s ease;
+}
+.ambient-orbs__orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+}
+.ambient-orbs__orb--top {
+  top: -10%; left: 30%;
+  width: 50vw; height: 50vw;
+  background: radial-gradient(circle, rgba(255,255,255,.08), transparent 64%);
+  animation: ambient-glow 11s ease-in-out infinite 0s;
+}
+.ambient-orbs__orb--bottom {
+  bottom: -18%; right: -6%;
+  width: 44vw; height: 44vw;
+  background: radial-gradient(circle, rgba(255,224,236,.09), transparent 64%);
+  animation: ambient-glow 13s ease-in-out infinite 1.5s;
+}
+.ambient-orbs__orb--side {
+  top: 34%; left: 8%;
+  width: 30vw; height: 30vw;
+  background: radial-gradient(circle, rgba(255,206,223,.07), transparent 64%);
+  animation: ambient-glow 15s ease-in-out infinite 3s;
+}

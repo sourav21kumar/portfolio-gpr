@@ -1,0 +1,137 @@
+<div class="pond-scene" data-stem-pond>
+  <div class="pond-scene__water" [style.background]="palette().waterBackground"></div>
+
+  <svg class="pond-scene__svg" viewBox="0 0 1200 240" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="ps-shine" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" [attr.stop-color]="palette().shineEdge" stop-opacity="0" />
+        <stop offset="25%" [attr.stop-color]="palette().shineMiddle" stop-opacity="1" />
+        <stop offset="50%" [attr.stop-color]="palette().shineCenter" stop-opacity="1" />
+        <stop offset="75%" [attr.stop-color]="palette().shineMiddle" stop-opacity="1" />
+        <stop offset="100%" [attr.stop-color]="palette().shineEdge" stop-opacity="0" />
+      </linearGradient>
+    </defs>
+
+    <!-- Water shimmer -->
+    <line x1="0" y1="38" x2="1200" y2="38" stroke="url(#ps-shine)" stroke-width="1" />
+    <line x1="0" y1="68" x2="1200" y2="68" stroke="url(#ps-shine)" stroke-width="1.5" />
+    <line x1="0" y1="105" x2="1200" y2="105" stroke="url(#ps-shine)" stroke-width="1.2" />
+
+    <!-- Lily pad 1: left, medium -->
+    <g transform="translate(420, 168)">
+      <g class="pond-scene__sway" [style.animation]="padOneSway">
+        <path [attr.d]="padOnePath" [attr.fill]="palette().padFill" opacity="0.92" />
+        <path [attr.d]="padOneRim" fill="none" [attr.stroke]="palette().padRim" stroke-width="1.4" opacity="0.55" />
+        <line x1="0" y1="0" x2="0" y2="-30" [attr.stroke]="palette().padVein" stroke-width="0.8" opacity="0.28" />
+        <line x1="0" y1="0" x2="46" y2="-15" [attr.stroke]="palette().padVein" stroke-width="0.7" opacity="0.22" />
+        <line x1="0" y1="0" x2="-46" y2="-15" [attr.stroke]="palette().padVein" stroke-width="0.7" opacity="0.22" />
+        <line x1="0" y1="0" x2="30" y2="26" [attr.stroke]="palette().padVein" stroke-width="0.6" opacity="0.18" />
+        <line x1="0" y1="0" x2="-30" y2="26" [attr.stroke]="palette().padVein" stroke-width="0.6" opacity="0.18" />
+      </g>
+    </g>
+    <g transform="translate(420, 157)">
+      @for (angle of outerAngles; track $index) {
+        <path d="M 0 0 C -5.5 -10 -4.5 -24 0 -30 C 4.5 -24 5.5 -10 0 0 Z" [attr.fill]="palette().lotusOneOuter" opacity="0.87" [attr.transform]="'rotate(' + angle + ')'" />
+      }
+      @for (angle of innerAngles; track $index) {
+        <path d="M 0 0 C -3.8 -7 -3.2 -17 0 -21 C 3.2 -17 3.8 -7 0 0 Z" [attr.fill]="palette().lotusOneInner" opacity="0.78" [attr.transform]="'rotate(' + angle + ')'" />
+      }
+      <circle r="5.8" [attr.fill]="palette().stamen" opacity="0.9" />
+      <circle r="2.6" [attr.fill]="palette().stamenInner" />
+    </g>
+    <g transform="translate(428, 186)">
+      @for (animation of rippleOneAnimations; track $index) {
+        <circle class="pond-scene__ripple" r="55" fill="none" [attr.stroke]="palette().ripple" stroke-width="1.3" [style.animation]="animation" />
+      }
+    </g>
+
+    <!-- Lily pad 2: center, small -->
+    <g transform="translate(575, 150)">
+      <g class="pond-scene__sway" [style.animation]="padTwoSway">
+        <path [attr.d]="padTwoPath" [attr.fill]="palette().padFill" opacity="0.88" />
+        <path [attr.d]="padTwoRim" fill="none" [attr.stroke]="palette().padRim" stroke-width="1" opacity="0.5" />
+        <line x1="0" y1="0" x2="0" y2="-19" [attr.stroke]="palette().padVein" stroke-width="0.7" opacity="0.26" />
+        <line x1="0" y1="0" x2="28" y2="-9" [attr.stroke]="palette().padVein" stroke-width="0.6" opacity="0.2" />
+        <line x1="0" y1="0" x2="-28" y2="-9" [attr.stroke]="palette().padVein" stroke-width="0.6" opacity="0.2" />
+      </g>
+    </g>
+    <g transform="translate(579, 141)" style="opacity: 0.82">
+      @for (angle of outerAngles; track $index) {
+        <path d="M 0 0 C -3.8 -7 -3.2 -17 0 -21 C 3.2 -17 3.8 -7 0 0 Z" [attr.fill]="palette().lotusTwoOuter" opacity="0.86" [attr.transform]="'rotate(' + angle + ')'" />
+      }
+      @for (angle of innerAngles; track $index) {
+        <path d="M 0 0 C -2.5 -5 -2.1 -12 0 -15 C 2.1 -12 2.5 -5 0 0 Z" [attr.fill]="palette().lotusTwoInner" opacity="0.76" [attr.transform]="'rotate(' + angle + ')'" />
+      }
+      <circle r="3.8" [attr.fill]="palette().stamen" opacity="0.88" />
+      <circle r="1.8" [attr.fill]="palette().stamenInner" />
+    </g>
+    <g transform="translate(675, 128)">
+      @for (animation of rippleTwoAnimations; track $index) {
+        <circle class="pond-scene__ripple" r="40" fill="none" [attr.stroke]="palette().ripple" stroke-width="1" [style.animation]="animation" />
+      }
+    </g>
+
+    <!-- Lily pad 3: right, large -->
+    <g transform="translate(750, 175)">
+      <g class="pond-scene__sway" [style.animation]="padThreeSway">
+        <path [attr.d]="padThreePath" [attr.fill]="palette().padFill" opacity="0.93" />
+        <path [attr.d]="padThreeRim" fill="none" [attr.stroke]="palette().padRim" stroke-width="1.8" opacity="0.57" />
+        <line x1="0" y1="0" x2="0" y2="-37" [attr.stroke]="palette().padVein" stroke-width="0.9" opacity="0.3" />
+        <line x1="0" y1="0" x2="56" y2="-18" [attr.stroke]="palette().padVein" stroke-width="0.8" opacity="0.25" />
+        <line x1="0" y1="0" x2="-56" y2="-18" [attr.stroke]="palette().padVein" stroke-width="0.8" opacity="0.25" />
+        <line x1="0" y1="0" x2="38" y2="32" [attr.stroke]="palette().padVein" stroke-width="0.7" opacity="0.2" />
+        <line x1="0" y1="0" x2="-38" y2="32" [attr.stroke]="palette().padVein" stroke-width="0.7" opacity="0.2" />
+      </g>
+    </g>
+    <g transform="translate(755, 162)">
+      @for (angle of outerAngles; track $index) {
+        <path d="M 0 0 C -7 -13 -6 -30 0 -38 C 6 -30 7 -13 0 0 Z" [attr.fill]="palette().lotusThreeOuter" opacity="0.9" [attr.transform]="'rotate(' + angle + ')'" />
+      }
+      @for (angle of innerAngles; track $index) {
+        <path d="M 0 0 C -4.5 -9 -4 -21 0 -26 C 4 -21 4.5 -9 0 0 Z" [attr.fill]="palette().lotusThreeInner" opacity="0.82" [attr.transform]="'rotate(' + angle + ')'" />
+      }
+      <circle r="7" [attr.fill]="palette().stamen" opacity="0.9" />
+      <circle r="3.2" [attr.fill]="palette().stamenInner" />
+    </g>
+    <g transform="translate(762, 196)">
+      @for (animation of rippleThreeAnimations; track $index) {
+        <circle class="pond-scene__ripple" r="60" fill="none" [attr.stroke]="palette().ripple" stroke-width="1.4" [style.animation]="animation" />
+      }
+    </g>
+
+    <!-- Lily pad 4: far right, tiny -->
+    <g transform="translate(880, 148)">
+      <g class="pond-scene__sway" [style.animation]="padFourSway">
+        <path [attr.d]="padFourPath" [attr.fill]="palette().padFill" opacity="0.85" />
+      </g>
+    </g>
+
+    <!-- Floating buds -->
+    <g transform="translate(500, 132)" style="opacity: 0.58">
+      <path d="M 0 0 C -2.2 -4.5 -1.8 -10 0 -12.5 C 1.8 -10 2.2 -4.5 0 0 Z" [attr.fill]="palette().budOuter" />
+      <path d="M 0 0 C -1.5 -3 -1.2 -7 0 -9 C 1.2 -7 1.5 -3 0 0 Z" [attr.fill]="palette().budInner" opacity="0.85" />
+      <circle r="2" [attr.fill]="palette().budStamen" opacity="0.85" />
+    </g>
+    <g transform="translate(650, 155)" style="opacity: 0.46">
+      <path d="M 0 0 C -3 -6 -2.5 -14 0 -17 C 2.5 -14 3 -6 0 0 Z" [attr.fill]="palette().budOuter" />
+      <path d="M 0 0 C -2 -4 -1.6 -10 0 -12 C 1.6 -10 2 -4 0 0 Z" [attr.fill]="palette().budInner" opacity="0.8" />
+      <circle r="2.5" [attr.fill]="palette().budStamen" opacity="0.8" />
+    </g>
+
+    <rect x="0" y="205" width="1200" height="20" [attr.fill]="palette().surface" />
+  </svg>
+
+  <!-- Fireflies at night, sun sparkles in the day -->
+  @for (light of lightStyles(); track $index) {
+    <div
+      class="pond-scene__light"
+      [style.left]="light.left"
+      [style.top]="light.top"
+      [style.width]="light.size"
+      [style.height]="light.size"
+      [style.background]="light.background"
+      [style.box-shadow]="light.boxShadow"
+      [style.animation]="light.animation"
+    ></div>
+  }
+</div>

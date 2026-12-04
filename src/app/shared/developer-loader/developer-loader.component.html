@@ -1,0 +1,24 @@
+<div #loader class="dll" role="status" aria-label="Switching to developer mode">
+  <canvas #canvas class="dll-canvas" aria-hidden="true"></canvas>
+  <div class="dll-halo" aria-hidden="true"></div>
+
+  <div #stage class="dll-stage">
+    <svg class="dll-lotus" viewBox="0 0 120 120" width="150" height="150" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="dll-lg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" style="stop-color: var(--loader-stroke-a)" />
+          <stop offset="1" style="stop-color: var(--loader-stroke-b)" />
+        </linearGradient>
+      </defs>
+      @for (petal of petals; track petal.angle) {
+        <path class="dll-petal" [attr.d]="petal.path" [style.transform]="'rotate(' + petal.angle + 'deg)'" />
+      }
+      <path class="dll-water" [attr.d]="waterPath" />
+      <text class="dll-br dll-br--open" x="-32" y="70">&lt;</text>
+      <text class="dll-br dll-br--close" x="118" y="70">/&gt;</text>
+    </svg>
+
+    <p class="dll-term" aria-hidden="true"><span #typed></span><span class="dll-cursor"></span></p>
+    <div class="dll-track" aria-hidden="true"><div class="dll-bar"></div></div>
+  </div>
+</div>

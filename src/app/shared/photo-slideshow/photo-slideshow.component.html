@@ -1,0 +1,15 @@
+<div class="photo-slideshow">
+  @for (slide of slides; track slide.imageUrl; let index = $index) {
+    <div class="photo-slideshow__slide" [style.animation]="'creator-img-show 2.3s ease ' + index * slideStaggerSeconds + 's both'">
+      <div
+        class="photo-slideshow__image"
+        [style.background-image]="'url(' + slide.imageUrl + ')'"
+        [style.animation]="slide.animationName + ' 2.3s ease ' + index * slideStaggerSeconds + 's both'"
+      ></div>
+    </div>
+  }
+
+  <div class="photo-slideshow__vignette"></div>
+  <div class="photo-slideshow__wash"></div>
+  <div class="photo-slideshow__fade"></div>
+</div>
