@@ -47,11 +47,7 @@
             "assets": [
               {
                 "glob": "**/*",
-                "input": "public",
-                "ignore": [
-                  "index.html",
-                  "images/**"
-                ]
+                "input": "public"
               }
             ],
             "styles": [

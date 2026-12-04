@@ -1,6 +1,6 @@
 /* Generates favicons, web-app icons and Open Graph images from the lotus logo.
    Run once when the branding changes:  node scripts/brand-assets.mjs
-   Output goes to public/ (committed) and is copied to dist/ by webpack. */
+   Output goes to public/ (committed) and the Angular build copies it to the output. */
 import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
@@ -10,7 +10,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const PUBLIC = join(ROOT, 'public')
 const IMAGES = join(PUBLIC, 'assets', 'images')
 
-/* ── Lotus mark (same geometry as src/components/shared/LotusIcon.jsx) ── */
+/* ── Lotus mark (same geometry as src/app/shared/lotus-icon) ── */
 const LOTUS = {
   petal:  '#d877a8',
   center: '#eea6c9',
