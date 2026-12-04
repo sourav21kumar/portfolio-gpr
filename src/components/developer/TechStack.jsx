@@ -1,72 +1,104 @@
-import { useState } from 'react'
 import RevealWrapper from '../shared/RevealWrapper.jsx'
+import { techIcons } from '../../data/techIcons.js'
 
-/* ── Category groups — add a new entry here when adding a new skill category ── */
-const GROUPS = [
-  { key: 'lang',     label: 'Languages' },
-  { key: 'backend',  label: 'Backend' },
-  { key: 'frontend', label: 'Frontend' },
-  { key: 'data',     label: 'Data & DevOps' },
-  { key: 'cloud',    label: 'Cloud — AWS' },
-  { key: 'auth',     label: 'Auth & Tools' },
-]
+/* ─── Scoped styles ──────────────────────────────────────────────── */
+const TECH_CSS = `
+.ts {
+  --ts-icon:   #b9b1b7;
+  --ts-label:  rgba(255,255,255,.6);
+  --ts-chip-text: rgba(255,255,255,.82);
+  --ts-chip-bg: rgba(255,255,255,.035);
+  --ts-chip-bg-hover: rgba(255,255,255,.07);
+  --ts-chip-border: rgba(255,255,255,.12);
+  --ts-chip-border-hover: rgba(255,255,255,.26);
+  --ts-divider: rgba(255,255,255,.07);
+  position: relative; z-index: 2;
+  max-width: 1100px; margin: 0 auto;
+  padding: 80px clamp(16px, 6vw, 90px) 96px;
+}
+[data-theme="light"] .ts {
+  --ts-icon:   rgba(17,17,17,.45);
+  --ts-label:  rgba(17,17,17,.6);
+  --ts-chip-text: rgba(17,17,17,.82);
+  --ts-chip-bg: rgba(17,17,17,.025);
+  --ts-chip-bg-hover: rgba(17,17,17,.05);
+  --ts-chip-border: rgba(17,17,17,.12);
+  --ts-chip-border-hover: rgba(17,17,17,.26);
+  --ts-divider: rgba(17,17,17,.08);
+}
+.ts ul { list-style: none; margin: 0; padding: 0; }
 
-/* ── Tech card — lotus-theme glass, no per-skill colour accents ────────── */
-function TechCard({ skill }) {
-  const [hovered, setHovered] = useState(false)
+.ts-rows { max-width: 960px; margin: 0 auto; }
+.ts-row {
+  display: grid; grid-template-columns: 170px minmax(0, 1fr); align-items: start; column-gap: 16px;
+  padding: 14px 0; border-bottom: 1px solid var(--ts-divider);
+}
+.ts-row:last-child { border-bottom: 0; }
+.ts-label {
+  font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--ts-label); padding-top: 11px; margin: 0;
+}
+.ts-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 
+.ts-chip {
+  display: inline-flex; align-items: center; gap: 9px; padding: 8px 13px; border-radius: 10px;
+  background: var(--ts-chip-bg); border: 1px solid var(--ts-chip-border);
+  font-family: 'Sora', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: .01em;
+  color: var(--ts-chip-text); white-space: nowrap;
+  transition: transform .2s ease, border-color .2s ease, background-color .2s ease;
+}
+.ts-icon { width: 18px; height: 18px; flex-shrink: 0; color: var(--ts-icon); transition: color .2s ease; }
+.ts-icon--dot { width: 12px; height: 12px; margin: 0 3px; }
+
+.ts-chip:hover {
+  transform: translateY(-2px);
+  background: var(--ts-chip-bg-hover); border-color: var(--ts-chip-border-hover);
+}
+.ts-chip:hover .ts-icon { color: var(--brand); }
+
+
+@media (max-width: 639px) {
+  .ts { padding-left: 16px; padding-right: 16px; }
+  .ts-row { grid-template-columns: minmax(0, 1fr); row-gap: 10px; }
+  .ts-label { padding-top: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ts-chip { transition: border-color .2s ease, background-color .2s ease; }
+  .ts-chip:hover { transform: none; }
+}
+`
+
+/* ─── Chip ───────────────────────────────────────────────────────── */
+function TechChip({ item }) {
+  const isDot = item.icon === 'dot'
   return (
-    <div
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      style={{
-        display: 'flex',
-        alignItems: 'center',
-        gap: 10,
-        padding: '9px 14px',
-        borderRadius: 10,
-        border: `1px solid ${hovered ? 'var(--accent-text)' : 'var(--border2)'}`,
-        background: 'var(--glass-soft)',
-        transition: 'border-color 0.2s ease, transform 0.2s ease',
-        transform: hovered ? 'translateY(-2px)' : 'none',
-        userSelect: 'none',
-      }}
+    <li
+      className="ts-chip"
+      style={{ '--brand': item.color }}
     >
-      <img
-        src={skill.logo}
-        alt={skill.name}
-        width={22}
-        height={22}
-        style={{ objectFit: 'contain', flexShrink: 0 }}
-      />
-      <span
-        style={{
-          fontFamily: "'Sora', sans-serif",
-          fontSize: 13,
-          fontWeight: 500,
-          color: 'var(--text2)',
-          whiteSpace: 'nowrap',
-          letterSpacing: '0.01em',
-        }}
+      <svg
+        className={`ts-icon${isDot ? ' ts-icon--dot' : ''}`}
+        viewBox={isDot ? '8 8 8 8' : '0 0 24 24'}
+        fill="currentColor"
+        aria-hidden="true"
+        focusable="false"
       >
-        {skill.name}
-      </span>
-    </div>
+        <path d={techIcons[item.icon]} />
+      </svg>
+      {item.name}
+    </li>
   )
 }
 
-/* ── Section ────────────────────────────────────────────────────────────── */
-export default function TechStack({ skills, isLightTheme }) {
+/* ─── Section ────────────────────────────────────────────────────── */
+export default function TechStack({ categories }) {
   return (
-    <section
-      style={{
-        position: 'relative', zIndex: 2,
-        padding: '80px clamp(20px, 6vw, 90px) 110px',
-        maxWidth: 1100, margin: '0 auto',
-      }}
-    >
-      {/* Section header — matches Professional Journey style */}
-      <RevealWrapper style={{ marginBottom: 60, textAlign: 'center' }}>
+    <section className="ts" aria-labelledby="ts-heading">
+      <style>{TECH_CSS}</style>
+
+      {/* Section header */}
+      <RevealWrapper style={{ marginBottom: 48, textAlign: 'center' }} data-stem-avoid="text">
         <div
           style={{
             fontFamily: "'JetBrains Mono',monospace",
@@ -78,6 +110,7 @@ export default function TechStack({ skills, isLightTheme }) {
           Engineering
         </div>
         <h2
+          id="ts-heading"
           style={{
             fontFamily: "'Cormorant Garamond',serif",
             fontWeight: 500,
@@ -100,47 +133,21 @@ export default function TechStack({ skills, isLightTheme }) {
         </p>
       </RevealWrapper>
 
-      {/* Category groups */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 44 }}>
-        {GROUPS.map((group, gi) => {
-          const groupSkills = skills.filter(s => s.category === group.key)
-          if (!groupSkills.length) return null
-
-          return (
-            <RevealWrapper
-              key={group.key}
-              from="translateY(24px)"
-              style={{ transitionDelay: `${gi * 60}ms` }}
-            >
-              {/* Category header */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 18 }}>
-                <span
-                  style={{
-                    fontFamily: "'JetBrains Mono',monospace",
-                    fontSize: 10, letterSpacing: '2.5px',
-                    textTransform: 'uppercase',
-                    color: 'var(--label)', whiteSpace: 'nowrap',
-                  }}
-                >
-                  {group.label}
-                </span>
-                <div
-                  style={{
-                    flex: 1, height: 1,
-                    background: 'linear-gradient(90deg, var(--border2) 0%, transparent 100%)',
-                  }}
-                />
-              </div>
-
-              {/* Skill cards */}
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px 10px' }}>
-                {groupSkills.map(skill => (
-                  <TechCard key={skill.id} skill={skill} />
-                ))}
-              </div>
-            </RevealWrapper>
-          )
-        })}
+      {/* One compact row per category */}
+      <div className="ts-rows" data-stem-avoid="box">
+        {categories.map((category, index) => (
+          <RevealWrapper
+            key={category.id}
+            className="ts-row"
+            from="translateY(14px)"
+            delay={index * 70}
+          >
+            <h3 className="ts-label" id={`ts-cat-${category.id}`}>{category.label}</h3>
+            <ul className="ts-chips" aria-labelledby={`ts-cat-${category.id}`}>
+              {category.items.map(item => <TechChip key={item.name} item={item} />)}
+            </ul>
+          </RevealWrapper>
+        ))}
       </div>
     </section>
   )

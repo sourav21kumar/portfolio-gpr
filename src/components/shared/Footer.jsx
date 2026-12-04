@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import RevealWrapper from './RevealWrapper.jsx'
 import { ownerProfile } from '../../data/portfolioData.js'
 
@@ -111,7 +110,7 @@ function PondScene({ isLight }) {
   ]
 
   return (
-    <div style={{ position: 'relative', width: '100%', height: 240, overflow: 'hidden' }}>
+    <div data-stem-pond style={{ position: 'relative', width: '100%', height: 240, overflow: 'hidden' }}>
       <div style={{ position: 'absolute', inset: 0, background: p.waterBg }}/>
 
       <svg viewBox="0 0 1200 240" preserveAspectRatio="xMidYMid slice"
@@ -233,35 +232,35 @@ function PondScene({ isLight }) {
   )
 }
 
-/* ── Circular social button ─────────────────────────────────────── */
-function SocialOrb({ href, icon, label, background, glowColor, isLight }) {
-  const [hovered, setHovered] = useState(false)
-  const lc = isLight
-    ? { idle: 'rgba(40,60,50,0.48)', hover: 'rgba(20,40,30,0.88)' }
-    : { idle: 'rgba(255,255,255,0.42)', hover: 'rgba(255,255,255,0.85)' }
+/* ── Connect links — edit here ──────────────────────────────────
+   color.dark / color.light = icon colour on hover/focus in each theme */
+const CONNECT_LINKS = [
+  { name: 'Instagram', url: ownerProfile.links.instagram, Icon: InstagramIcon, external: true,
+    color: { dark: '#E4405F', light: '#E4405F' } },
+  { name: 'LinkedIn',  url: ownerProfile.links.linkedin,  Icon: LinkedInIcon,  external: true,
+    color: { dark: '#4C9BE8', light: '#0A66C2', creatorDark: '#7fb5ff' } },
+  { name: 'GitHub',    url: ownerProfile.links.github,    Icon: GitHubIcon,    external: true,
+    color: { dark: 'var(--text)', light: 'var(--text)' } },
+  { name: 'Email',     url: `mailto:${ownerProfile.email}`, Icon: MailIcon,    external: false,
+    color: { dark: 'var(--accent-text)', light: 'var(--accent-text)' } },
+]
 
+/* ── Pill link (styles: .cn-* in index.css) ─────────────────────── */
+function ConnectPill({ link }) {
+  const { name, url, Icon, external, color } = link
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" title={label}
-       onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
-       style={{ display: 'flex', flexDirection: 'column', alignItems: 'center',
-         gap: 10, textDecoration: 'none', cursor: 'pointer' }}>
-      <div style={{
-        width: 60, height: 60, borderRadius: '50%', background,
-        display: 'grid', placeItems: 'center', color: '#fff',
-        boxShadow: hovered
-          ? `0 0 0 4px rgba(255,255,255,0.08), 0 12px 36px ${glowColor}`
-          : `0 6px 20px ${glowColor}`,
-        transform: hovered ? 'translateY(-5px) scale(1.08)' : 'scale(1)',
-        transition: 'all 0.32s cubic-bezier(0.2, 0.8, 0.2, 1)',
-      }}>
-        {icon}
-      </div>
-      <span style={{ fontFamily: "'Sora', system-ui, sans-serif", fontSize: 12,
-        fontWeight: 400, letterSpacing: '0.3px', transition: 'color 0.3s',
-        color: hovered ? lc.hover : lc.idle }}>
-        {label}
-      </span>
-    </a>
+    <li>
+      <a
+        className="cn-pill"
+        href={url}
+        {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+        style={{ '--brand-dark': color.dark, '--brand-light': color.light,
+                 ...(color.creatorDark ? { '--brand-creator-dark': color.creatorDark } : {}) }}
+      >
+        <span className="cn-icon" aria-hidden="true"><Icon /></span>
+        {name}
+      </a>
+    </li>
   )
 }
 
@@ -295,7 +294,21 @@ function LotusDecor({ isLight }) {
 export default function Footer({ isCreatorMode = false, isLightTheme = false }) {
   const year = new Date().getFullYear()
 
-  const c = isLightTheme ? {
+  /* Creator Mode reads its colours from the creator theme tokens (index.css) */
+  const creator = {
+    bg:       'transparent',
+    ambient:  'none',
+    label:    'var(--muted)',
+    heading:  'var(--ink)',
+    beautiful:'var(--name-gradient)',
+    body:     'var(--muted)',
+    copy:     'var(--muted)',
+    year:     'var(--muted)',
+    divL:     'var(--line)',
+    divR:     'var(--line)',
+  }
+
+  const c = isCreatorMode ? creator : isLightTheme ? {
     bg:       'linear-gradient(180deg, transparent 0%, rgba(240,246,243,0.97) 20%, #e8f2ee 100%)',
     ambient:  'radial-gradient(ellipse, rgba(175,210,195,0.18) 0%, transparent 70%)',
     label:    'rgba(55,80,65,0.48)',
@@ -334,14 +347,14 @@ export default function Footer({ isCreatorMode = false, isLightTheme = false }) 
       }}/>
 
       {/* ── Connect section ─────────────────────────── */}
-      <div style={{ maxWidth: 780, margin: '0 auto',
+      <div data-stem-avoid="text" style={{ maxWidth: 780, margin: '0 auto',
         padding: '52px clamp(24px, 7vw, 72px) 56px',
         textAlign: 'center', position: 'relative', zIndex: 1 }}>
 
         <RevealWrapper>
           <p style={{ fontFamily: "'Cormorant Garamond', serif", fontStyle: 'italic',
             fontSize: 13, letterSpacing: '3px', textTransform: 'uppercase',
-            color: c.label, marginBottom: 18 }}>
+            color: c.label, marginBottom: 18 }} data-cstem="connect">
             Connect with me
           </p>
           <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontStyle: 'italic',
@@ -355,32 +368,15 @@ export default function Footer({ isCreatorMode = false, isLightTheme = false }) 
             </span>
           </h2>
           <p style={{ fontFamily: "'Sora', system-ui, sans-serif", fontSize: 15,
-            fontWeight: 300, lineHeight: 1.75, color: c.body, maxWidth: 440, margin: '0 auto 52px' }}>
-            Whether it's a great opportunity, a collaboration, or just to say hello —
-            my inbox is always open.
+            fontWeight: 300, lineHeight: 1.75, color: c.body, maxWidth: 720, margin: '0 auto 52px', textWrap: 'balance' }}>
+            Whether it's a great opportunity, a collaboration, or just a hello, my inbox is always open.
           </p>
         </RevealWrapper>
 
         <RevealWrapper from="translateY(28px)" delay={100}>
-          <div style={{ display: 'flex', gap: 36, justifyContent: 'center',
-            alignItems: 'flex-start', flexWrap: 'wrap' }}>
-            <SocialOrb href={ownerProfile.links.instagram} icon={<InstagramIcon />}
-              label="Instagram" isLight={isLightTheme}
-              background="linear-gradient(45deg,#f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%)"
-              glowColor="rgba(220,39,67,0.35)"/>
-            <SocialOrb href={ownerProfile.links.linkedin} icon={<LinkedInIcon />}
-              label="LinkedIn" isLight={isLightTheme}
-              background="linear-gradient(135deg,#0077b5,#00a0dc)"
-              glowColor="rgba(0,119,181,0.35)"/>
-            <SocialOrb href={ownerProfile.links.github} icon={<GitHubIcon />}
-              label="GitHub" isLight={isLightTheme}
-              background="linear-gradient(135deg,#2b3137,#484f58)"
-              glowColor="rgba(100,110,120,0.30)"/>
-            <SocialOrb href={`mailto:${ownerProfile.email}`} icon={<MailIcon />}
-              label="Email" isLight={isLightTheme}
-              background="linear-gradient(135deg,#ea4335,#d93025)"
-              glowColor="rgba(234,67,53,0.35)"/>
-          </div>
+          <ul className="cn-links">
+            {CONNECT_LINKS.map(link => <ConnectPill key={link.name} link={link} />)}
+          </ul>
         </RevealWrapper>
       </div>
 
@@ -396,7 +392,7 @@ export default function Footer({ isCreatorMode = false, isLightTheme = false }) 
       </div>
 
       {/* ── Copyright ───────────────────────────────── */}
-      <div style={{ padding: '28px clamp(24px, 7vw, 72px) 32px', maxWidth: 780,
+      <div data-stem-avoid="text" style={{ padding: '28px clamp(24px, 7vw, 72px) 32px', maxWidth: 780,
         margin: '0 auto', display: 'flex', flexDirection: 'column',
         alignItems: 'center', gap: 8, textAlign: 'center',
         position: 'relative', zIndex: 1 }}>

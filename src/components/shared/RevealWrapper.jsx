@@ -12,6 +12,7 @@ export default function RevealWrapper({
   useEffect(() => {
     const element = elementRef.current
     if (!element) return
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
 
     const observer = new IntersectionObserver(
       ([entry]) => {

@@ -69,7 +69,7 @@ export default function DeveloperClosingCta({ onSwitchMode, isLightTheme = false
   }
 
   return (
-    <section style={{ position: 'relative', zIndex: 2, textAlign: 'center',
+    <section data-stem-avoid="text" style={{ position: 'relative', zIndex: 2, textAlign: 'center',
       padding: '72px 24px 108px', overflow: 'hidden' }}>
 
       {/* Atmospheric glow */}

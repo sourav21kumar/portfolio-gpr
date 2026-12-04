@@ -1,6 +1,6 @@
-import { useState } from 'react'
-import LotusThree from '../shared/LotusThree.jsx'
-import RevealWrapper from '../shared/RevealWrapper.jsx'
+import { useRef, useState } from 'react'
+import HeroLotus from './HeroLotus.jsx'
+import { useHeroMotion } from '../../hooks/useHeroMotion.js'
 import { ownerProfile } from '../../data/portfolioData.js'
 
 /* ── Role chips — two themed pills replacing the plain badge text ── */
@@ -91,8 +91,17 @@ export default function HeroSection({ onScrollToJourney, onSwitchMode, onDownloa
   const [primaryBtnHovered, setPrimaryBtnHovered] = useState(false)
   const [resumeBtnHovered,  setResumeBtnHovered]  = useState(false)
 
+  /* Motion targets — see hooks/useHeroMotion.js */
+  const heroRef    = useRef(null)
+  const layerRefs  = useRef([])
+  const glowRef    = useRef(null)
+  const contentRef = useRef(null)
+  const photoRef   = useRef(null)
+  useHeroMotion({ heroRef, layerRefs, glowRef, contentRef, photoRef })
+
   return (
     <section
+      ref={heroRef}
       style={{
         position:       'relative',
         minHeight:      '100vh',
@@ -105,23 +114,31 @@ export default function HeroSection({ onScrollToJourney, onSwitchMode, onDownloa
         padding:        '140px clamp(20px, 6vw, 60px) 110px',
       }}
     >
-      {/* Background Three.js lotus */}
-      <LotusThree isLightTheme={isLightTheme} />
+      {/* Background layered lotus (decorative) */}
+      <HeroLotus isLightTheme={isLightTheme} layerRefs={layerRefs} glowRef={glowRef} />
 
-      {/* Portrait — slightly larger */}
-      <RevealWrapper
-        from="scale(.82)"
+      {/* Content wrapper — motion hook drives its transform/opacity */}
+      <div
+        ref={contentRef}
+        data-stem-avoid="block"
+        style={{
+          position: 'relative', zIndex: 3, width: '100%',
+          display: 'flex', flexDirection: 'column', alignItems: 'center',
+          opacity: 0, willChange: 'transform, opacity',
+        }}
+      >
+      {/* Portrait — scale wrapper (scroll) around the floating frame */}
+      <div ref={photoRef} style={{ marginBottom: 38, willChange: 'transform' }}>
+      <div
+        className="hero-photo-float"
         style={{
           position:     'relative',
-          zIndex:       3,
           width:        'min(60vw, 240px)',
           height:       'min(60vw, 240px)',
           borderRadius: '50%',
           padding:      5,
           background:   'conic-gradient(from 210deg, #ffffff, #ffe1ec, #ffc6db, #ffffff, #ffd9e6, #ffffff)',
           boxShadow:    '0 0 52px rgba(255,222,236,.45), 0 18px 60px rgba(0,0,0,.55)',
-          animation:    'float-up-down 8s ease-in-out infinite',
-          marginBottom: 38,
         }}
       >
         <div
@@ -144,13 +161,11 @@ export default function HeroSection({ onScrollToJourney, onSwitchMode, onDownloa
             }}
           />
         </div>
-      </RevealWrapper>
+      </div>
+      </div>
 
       {/* Text content */}
-      <RevealWrapper
-        delay={120}
-        style={{ position: 'relative', zIndex: 3, maxWidth: 660 }}
-      >
+      <div style={{ position: 'relative', maxWidth: 660 }}>
         <RoleChips isLightTheme={isLightTheme} />
 
         <h1
@@ -268,7 +283,8 @@ export default function HeroSection({ onScrollToJourney, onSwitchMode, onDownloa
             Download Resume
           </button>
         </div>
-      </RevealWrapper>
+      </div>
+      </div>
 
     </section>
   )

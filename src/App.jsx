@@ -3,6 +3,7 @@ import { useReducer, useCallback, useEffect } from 'react'
 import Navbar                from './components/shared/Navbar.jsx'
 import AmbientBackground     from './components/shared/AmbientBackground.jsx'
 import ModeTransitionOverlay from './components/shared/ModeTransitionOverlay.jsx'
+import DevLotusLoader        from './components/shared/DevLotusLoader.jsx'
 
 import HeroSection           from './components/developer/HeroSection.jsx'
 import ProfessionalJourney   from './components/developer/ProfessionalJourney.jsx'
@@ -11,35 +12,40 @@ import DeveloperClosingCta   from './components/developer/DeveloperClosingCta.js
 
 import CreatorHero           from './components/creator/CreatorHero.jsx'
 import CreatorStats          from './components/creator/CreatorStats.jsx'
-import ReelsGrid             from './components/creator/ReelsGrid.jsx'
-import FeaturedPosts         from './components/creator/FeaturedPosts.jsx'
+import CreatorVideoGrid      from './components/creator/CreatorVideoGrid.jsx'
 import CreatorClosingCta     from './components/creator/CreatorClosingCta.jsx'
+import CreatorBokeh          from './components/creator/CreatorBokeh.jsx'
+import CreatorStem           from './components/creator/CreatorStem.jsx'
 import Footer                from './components/shared/Footer.jsx'
 import SectionNav            from './components/shared/SectionNav.jsx'
+import LotusStem             from './components/shared/LotusStem.jsx'
 
 import { downloadResume }    from './utils/downloadResume.js'
+import { loadTheme, saveTheme } from './utils/themeStorage.js'
 import {
   careerTimeline,
+  journeySummary,
   educationEntry,
-  skills,
+  techStack,
   creatorStats,
-  instagramReels,
-  instagramPosts,
+  creatorVideos,
 } from './data/portfolioData.js'
 
-/* ── Transition durations (ms) per variant ──────────────────── */
-const TRANSITION_DURATION_MS = {
-  bloom: 1800,
-  wash:  1400,
-  burst: 1700,
-}
+/* Developer → Creator photo slideshow length (ms). Creator → Developer timing lives in DevLotusLoader. */
+const CREATOR_TRANSITION_MS = 8000
+
+const prefersReducedMotion = () =>
+  window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+
+/* After the Creator → Developer switch, move focus to Developer Mode's main content */
+const focusDeveloperMain = () =>
+  requestAnimationFrame(() => document.getElementById('dev-main')?.focus({ preventScroll: true }))
 
 /* ── State shape & reducer ───────────────────────────────────── */
 const initialState = {
   mode:              'dev',     // 'dev' | 'creator'
-  devTheme:          'dark',    // 'dark' | 'light'
+  theme:             'dark',    // 'dark' | 'light' — shared by both modes, saved in localStorage
   transitioning:     false,
-  transitionVariant: 'bloom',   // 'bloom' | 'wash' | 'burst'
   transitionTarget:  null,      // 'dev' | 'creator' | null
 }
 
@@ -51,8 +57,8 @@ function portfolioReducer(state, action) {
       return { ...state, mode: action.targetMode }
     case 'END_TRANSITION':
       return { ...state, transitioning: false }
-    case 'TOGGLE_DEV_THEME':
-      return { ...state, devTheme: state.devTheme === 'dark' ? 'light' : 'dark' }
+    case 'TOGGLE_THEME':
+      return { ...state, theme: state.theme === 'dark' ? 'light' : 'dark' }
     default:
       return state
   }
@@ -60,27 +66,31 @@ function portfolioReducer(state, action) {
 
 /* ── Root component ──────────────────────────────────────────── */
 export default function App() {
-  const [state, dispatch] = useReducer(portfolioReducer, initialState)
+  const [state, dispatch] = useReducer(portfolioReducer, initialState, init => ({ ...init, theme: loadTheme() }))
 
   const isDeveloperMode = state.mode === 'dev'
-  const isLightTheme    = isDeveloperMode && state.devTheme === 'light'
+  const isLightTheme    = state.theme === 'light'
 
-  useEffect(() => {
-    const link = document.querySelector("link[rel='icon']")
-    if (link) {
-      link.href = isDeveloperMode
-        ? '/assets/images/portrait.jpeg'
-        : '/assets/images/gayani_creator.jpg'
-    }
-  }, [isDeveloperMode])
+  useEffect(() => { saveTheme(state.theme) }, [state.theme])
 
   const switchMode = useCallback(() => {
     if (state.transitioning) return
 
-    const targetMode  = state.mode === 'dev' ? 'creator' : 'dev'
-    const duration    = targetMode === 'creator'
-      ? 8000
-      : TRANSITION_DURATION_MS[state.transitionVariant]
+    /* Creator → Developer: lotus loader (or an instant switch with reduced motion) */
+    if (state.mode === 'creator') {
+      if (prefersReducedMotion()) {
+        dispatch({ type: 'SWAP_MODE', targetMode: 'dev' })
+        window.scrollTo({ top: 0, behavior: 'auto' })
+        focusDeveloperMain()
+      } else {
+        dispatch({ type: 'BEGIN_TRANSITION', target: 'dev' })
+      }
+      return
+    }
+
+    /* Developer → Creator: photo slideshow (unchanged) */
+    const targetMode  = 'creator'
+    const duration    = CREATOR_TRANSITION_MS
 
     dispatch({ type: 'BEGIN_TRANSITION', target: targetMode })
 
@@ -90,10 +100,20 @@ export default function App() {
     }, duration * 0.46)
 
     setTimeout(() => dispatch({ type: 'END_TRANSITION' }), duration)
-  }, [state.transitioning, state.mode, state.transitionVariant])
+  }, [state.transitioning, state.mode])
 
-  const toggleDevTheme = useCallback(() => {
-    dispatch({ type: 'TOGGLE_DEV_THEME' })
+  /* DevLotusLoader callbacks: swap behind the opaque overlay, then finish */
+  const handleLoaderCovered = useCallback(() => {
+    dispatch({ type: 'SWAP_MODE', targetMode: 'dev' })
+    try { window.scrollTo({ top: 0, behavior: 'auto' }) } catch (_) {}
+  }, [])
+  const handleLoaderDone = useCallback(() => {
+    dispatch({ type: 'END_TRANSITION' })
+    focusDeveloperMain()
+  }, [])
+
+  const toggleTheme = useCallback(() => {
+    dispatch({ type: 'TOGGLE_THEME' })
   }, [])
 
   const scrollToJourney = useCallback(() => {
@@ -109,6 +129,7 @@ export default function App() {
   return (
     <div
       data-theme={isLightTheme ? 'light' : 'dark'}
+      data-mode={isDeveloperMode ? 'dev' : 'creator'}
       style={{
         position: 'relative',
         minHeight: '100vh',
@@ -134,13 +155,13 @@ export default function App() {
             : 'linear-gradient(135deg, #a98bff, #3b5bdb)'
         }
         onSwitchMode={switchMode}
-        onToggleTheme={toggleDevTheme}
+        onToggleTheme={toggleTheme}
         onLogoClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       />
 
       {/* ── Developer world ─────────────────────────────────── */}
       {isDeveloperMode && (
-        <main style={{ position: 'relative', zIndex: 2 }}>
+        <main id="dev-main" tabIndex={-1} style={{ position: 'relative', zIndex: 2, outline: 'none' }}>
           <div id="sec-hero">
             <HeroSection
               onScrollToJourney={scrollToJourney}
@@ -150,45 +171,42 @@ export default function App() {
             />
           </div>
           <div id="sec-journey">
-            <ProfessionalJourney timeline={careerTimeline} education={educationEntry} />
+            <ProfessionalJourney timeline={careerTimeline} summary={journeySummary} education={educationEntry} />
           </div>
           <div id="sec-stack">
-            <TechStack skills={skills} isLightTheme={isLightTheme} />
+            <TechStack categories={techStack} />
           </div>
           <DeveloperClosingCta onSwitchMode={switchMode} isLightTheme={isLightTheme} />
           <div id="sec-connect">
             <Footer isCreatorMode={false} isLightTheme={isLightTheme} />
           </div>
+          {/* Decorative lotus stem → pond (above section backgrounds, masked off text) */}
+          <LotusStem budCount={careerTimeline.length} isLightTheme={isLightTheme} />
           <SectionNav />
         </main>
       )}
 
       {/* ── Creator world ───────────────────────────────────── */}
       {!isDeveloperMode && (
-        <main
-          style={{
-            position: 'relative',
-            zIndex: 2,
-            minHeight: '100vh',
-            background: 'radial-gradient(135% 95% at 78% -8%, #46123f 0%, #280b30 46%, #170721 100%)',
-            overflow: 'hidden',
-          }}
-        >
-          <CreatorHero   onSwitchMode={switchMode} />
-          <CreatorStats  stats={creatorStats} />
-          <ReelsGrid     reels={instagramReels} />
-          <FeaturedPosts posts={instagramPosts} />
-          <CreatorClosingCta />
-          <Footer isCreatorMode={true} />
-        </main>
+        <>
+          {/* Fixed backdrop (theme gradient) + floating lights (dark only) */}
+          <div className="cr-backdrop" aria-hidden="true" />
+          <CreatorBokeh isLightTheme={isLightTheme} />
+          <main className="cr-main">
+            <CreatorStem />
+            <CreatorHero      onSwitchMode={switchMode} />
+            <CreatorStats     stats={creatorStats} />
+            <CreatorVideoGrid videos={creatorVideos} />
+            <CreatorClosingCta />
+            <Footer isCreatorMode={true} isLightTheme={isLightTheme} />
+          </main>
+        </>
       )}
 
-      {/* ── Mode transition overlay ─────────────────────────── */}
-      {state.transitioning && (
-        <ModeTransitionOverlay
-          variant={state.transitionVariant}
-          isCreatorTransition={state.transitionTarget === 'creator'}
-        />
+      {/* ── Mode transition overlays ───────────────────────── */}
+      {state.transitioning && state.transitionTarget === 'creator' && <ModeTransitionOverlay />}
+      {state.transitioning && state.transitionTarget === 'dev' && (
+        <DevLotusLoader onCovered={handleLoaderCovered} onDone={handleLoaderDone} />
       )}
     </div>
   )

@@ -16,84 +16,130 @@ export const ownerProfile = {
   },
 }
 
-/* ── Skills ──────────────────────────────────────────────────────── */
-/* To add a new skill: add an entry here with the logo SVG in
-   public/assets/images/logos/ and it will appear automatically. */
-export const skills = [
-  /* Languages */
-  { id: 'java',      name: 'Java',            tag: 'Language', category: 'lang',     logo: '/assets/images/logos/java.svg' },
-  { id: 'js',        name: 'JavaScript',      tag: 'Language', category: 'lang',     logo: '/assets/images/logos/javascript.svg' },
-  { id: 'ts',        name: 'TypeScript',      tag: 'Language', category: 'lang',     logo: '/assets/images/logos/typescript.svg' },
+/* ── Tech stack ──────────────────────────────────────────────────
+   One entry per row. Per chip:
+     icon  — key in src/data/techIcons.js ('dot' for items with no logo)
+     color — brand colour shown on hover (lighter brand-safe tones where
+             the official colour is too dark on the dark background) */
+const AWS_ORANGE = '#FF9900'
+const PINK       = 'var(--accent-text)'
 
-  /* Backend */
-  { id: 'spring',    name: 'Spring Boot',     tag: 'Backend',  category: 'backend',  logo: '/assets/images/logos/spring-boot.svg' },
-  { id: 'springsec', name: 'Spring Security', tag: 'Auth',     category: 'backend',  logo: '/assets/images/logos/spring-security.svg' },
-  { id: 'node',      name: 'Node.js',         tag: 'Backend',  category: 'backend',  logo: '/assets/images/logos/nodejs.svg' },
-  { id: 'rest',      name: 'REST APIs',       tag: 'API',      category: 'backend',  logo: '/assets/images/logos/rest-apis.svg' },
-
-  /* Frontend */
-  { id: 'angular',   name: 'Angular',         tag: 'Frontend', category: 'frontend', logo: '/assets/images/logos/angular.svg' },
-  { id: 'html5',     name: 'HTML5',           tag: 'Frontend', category: 'frontend', logo: '/assets/images/logos/html5.svg' },
-  { id: 'css3',      name: 'CSS3',            tag: 'Frontend', category: 'frontend', logo: '/assets/images/logos/css3.svg' },
-
-  /* Data & DevOps */
-  { id: 'mysql',     name: 'MySQL',           tag: 'Database', category: 'data',     logo: '/assets/images/logos/mysql.svg' },
-  { id: 'postgres',  name: 'PostgreSQL',      tag: 'Database', category: 'data',     logo: '/assets/images/logos/postgresql.svg' },
-  { id: 'docker',    name: 'Docker',          tag: 'DevOps',   category: 'data',     logo: '/assets/images/logos/docker.svg' },
-  { id: 'nginx',     name: 'Nginx',           tag: 'DevOps',   category: 'data',     logo: '/assets/images/logos/nginx.svg' },
-  { id: 'git',       name: 'Git',             tag: 'Tooling',  category: 'data',     logo: '/assets/images/logos/git.svg' },
-
-  /* Cloud — AWS */
-  { id: 's3',        name: 'AWS S3',          tag: 'Cloud',    category: 'cloud',    logo: '/assets/images/logos/aws-s3.svg' },
-  { id: 'lambda',    name: 'AWS Lambda',      tag: 'Cloud',    category: 'cloud',    logo: '/assets/images/logos/aws-lambda.svg' },
-  { id: 'sqs',       name: 'AWS SQS',         tag: 'Cloud',    category: 'cloud',    logo: '/assets/images/logos/aws-sqs.svg' },
-  { id: 'mediaconv', name: 'MediaConvert',    tag: 'Cloud',    category: 'cloud',    logo: '/assets/images/logos/aws-mediaconvert.svg' },
-  { id: 'eventbr',   name: 'EventBridge',     tag: 'Cloud',    category: 'cloud',    logo: '/assets/images/logos/aws-eventbridge.svg' },
-
-  /* Auth & Tools */
-  { id: 'keycloak',  name: 'Keycloak',        tag: 'Auth',     category: 'auth',     logo: '/assets/images/logos/keycloak.svg' },
-  { id: 'oauth2',    name: 'OAuth2',          tag: 'Auth',     category: 'auth',     logo: '/assets/images/logos/oauth2.svg' },
-  { id: 'jwt',       name: 'JWT',             tag: 'Auth',     category: 'auth',     logo: '/assets/images/logos/jwt.svg' },
-  { id: 'postman',   name: 'Postman',         tag: 'Tools',    category: 'auth',     logo: '/assets/images/logos/postman.svg' },
-  { id: 'jira',      name: 'Jira',            tag: 'Tools',    category: 'auth',     logo: '/assets/images/logos/jira.svg' },
-  { id: 'copilot',   name: 'GitHub Copilot',  tag: 'AI',       category: 'auth',     logo: '/assets/images/logos/github-copilot.svg' },
+export const techStack = [
+  { id: 'lang', label: 'Languages', items: [
+    { name: 'Java',            icon: 'java',             color: '#F89820' },
+    { name: 'JavaScript',      icon: 'javascript',       color: '#F7DF1E' },
+    { name: 'TypeScript',      icon: 'typescript',       color: '#3178C6' },
+  ] },
+  { id: 'backend', label: 'Backend', items: [
+    { name: 'Spring Boot',     icon: 'springboot',       color: '#6DB33F' },
+    { name: 'Spring Security', icon: 'springsecurity',   color: '#6DB33F' },
+    { name: 'Node.js',         icon: 'nodejs',           color: '#5FA04E' },
+    { name: 'REST APIs',       icon: 'dot',              color: PINK },
+  ] },
+  { id: 'frontend', label: 'Frontend', items: [
+    { name: 'Angular',         icon: 'angular',          color: '#DD0031' },
+    { name: 'HTML5',           icon: 'html5',            color: '#E34F26' },
+    { name: 'CSS3',            icon: 'css',              color: '#3B9BE3' },
+  ] },
+  { id: 'data', label: 'Data & DevOps', items: [
+    { name: 'MySQL',           icon: 'database',         color: '#F29111' },
+    { name: 'PostgreSQL',      icon: 'postgresql',       color: '#5B85E8' },
+    { name: 'Docker',          icon: 'docker',           color: '#2496ED' },
+    { name: 'Nginx',           icon: 'nginx',            color: '#2BB673' },
+    { name: 'Git',             icon: 'git',              color: '#F05032' },
+  ] },
+  { id: 'cloud', label: 'Cloud (AWS)', items: [
+    { name: 'S3',              icon: 'aws-s3',           color: AWS_ORANGE },
+    { name: 'Lambda',          icon: 'aws-lambda',       color: AWS_ORANGE },
+    { name: 'SQS',             icon: 'aws-sqs',          color: AWS_ORANGE },
+    { name: 'MediaConvert',    icon: 'aws-mediaconvert', color: AWS_ORANGE },
+    { name: 'EventBridge',     icon: 'aws-eventbridge',  color: AWS_ORANGE },
+  ] },
+  { id: 'auth', label: 'Auth & Tools', items: [
+    { name: 'Keycloak',        icon: 'keycloak',         color: '#33A8E0' },
+    { name: 'OAuth2',          icon: 'dot',              color: PINK },
+    { name: 'JWT',             icon: 'jwt',              color: '#FB015B' },
+    { name: 'Postman',         icon: 'postman',          color: '#FF6C37' },
+    { name: 'Jira',            icon: 'jira',             color: '#2684FF' },
+  ] },
+  { id: 'ai', label: 'AI Tools', items: [
+    { name: 'Claude',          icon: 'claude',           color: '#D97757' },
+    { name: 'GitHub Copilot',  icon: 'githubcopilot',    color: PINK },
+  ] },
 ]
 
-/* ── Career Timeline — work entries only ─────────────────────── */
+/* ── Professional journey ───────────────────────────────────────
+   All copy for the journey section lives here — edit freely.
+   Dates use 'YYYY-MM'; period text and duration pills are derived
+   from them at render time (endDate: null = "Present"). */
+export const journeySummary = {
+  experience:   '2+ yrs',
+  availability: 'Open to opportunities',
+}
+
+/* Bullets: wrap ONE key result per bullet in **double asterisks** to
+   highlight it (keep it to 3–4 highlights per card).
+   Use `bulletGroups` ({ label, bullets }) to split a long role into
+   labelled groups, or a plain `bullets` array for a short role.
+   `chips` is the tech used in this role, roughly grouped by area. */
 export const careerTimeline = [
   {
-    id:           1,
+    id:           'zessta',
     role:         'Software Engineer I',
     organisation: 'Zessta Software Services',
     location:     'Hyderabad, India',
-    period:       'Sep 2024 — Present',
-    duration:     '1 yr 10 mo',
+    startDate:    '2024-09',
+    endDate:      null,
     logo:         '/assets/images/logos/zessta-logo.svg',
     logoBg:       'rgba(20,20,30,0.85)',
-    achievements: [
-      'Contributed to a large-scale commercial real estate platform — building scalable full-stack applications, backend systems, property research tools, and centralized authentication solutions.',
-      'Built a fault-tolerant large-file upload system for 4K drone videos using multipart S3, Web Workers, and IndexedDB — with pause/resume and network recovery, processing 3+ TB of media monthly.',
-      'Developed an event-driven video processing pipeline on AWS (Lambda, MediaConvert, EventBridge, SQS) to generate adaptive-bitrate HLS streams with HD and SD renditions.',
-      'Migrated legacy authentication to centralized Keycloak with MFA, session management, and single-device login enforcement, eliminating unauthorized account sharing and strengthening platform security.',
-      'Migrated legacy Node.js and MySQL stored procedure-based services into modular Spring Boot microservices following the Strangler Fig pattern for gradual system modernization.',
-      'Designed an AI-assisted multi-agent orchestration workflow using Claude Opus to automate migration and refactoring of MySQL stored procedures during legacy-to-Spring Boot modernization.',
-      'Built an AI-driven automation system to analyze schema change scripts and auto-update dependent stored procedures across 7 database schemas and 1400+ live stored procedures.',
-      'Participated in large-scale bug bash activities leveraging GitHub Copilot, Claude Console, and AI-powered VS Code tools — reducing bug resolution time by nearly 50%.',
+    tagline:      'Building full-stack apps, backend systems and property research tools for a large-scale commercial real estate platform in Australia.',
+    bulletGroups: [
+      {
+        label: 'Media at scale',
+        bullets: [
+          'Built a fault-tolerant uploader for 4K drone videos and SRT files (S3 multipart, Web Workers, IndexedDB) with pause/resume and network recovery, processing **3+ TB of media monthly**.',
+          'Designed an event-driven AWS pipeline (Lambda, MediaConvert, EventBridge, SQS) that turns raw footage into adaptive-bitrate HLS streams in HD and SD.',
+          'Built SQS-based status-tracking APIs with retries and dead-letter queues to keep the frontend in sync with video processing in real time.',
+        ],
+      },
+      {
+        label: 'Secure access',
+        bullets: [
+          'Moved a suite of apps to centralized Keycloak with MFA, session management and single-device login, **ending unauthorized account sharing**.',
+          'Customized Keycloak auth flows and login themes for one consistent sign-in across business-critical applications.',
+        ],
+      },
+      {
+        label: 'Modernization & AI',
+        bullets: [
+          'Migrating legacy Node.js and MySQL stored-procedure services to modular Spring Boot microservices using the Strangler Fig pattern.',
+          'Designed a Claude Opus multi-agent workflow that reads schema changes and auto-updates **1,400+ stored procedures** across 7 schemas.',
+          'Cut bug resolution time by **nearly 50%** in large-scale bug bashes using GitHub Copilot, Claude and AI-powered VS Code tools.',
+        ],
+      },
+    ],
+    chips: [
+      'Java', 'Spring Boot', 'Node.js', 'Angular', 'TypeScript', 'MySQL',
+      'AWS S3', 'Lambda', 'MediaConvert', 'EventBridge', 'SQS', 'HLS', 'Web Workers', 'IndexedDB',
+      'Keycloak', 'MFA', 'Claude', 'GitHub Copilot',
     ],
   },
   {
-    id:           2,
+    id:           'opentext',
+    compact:      true,
     role:         'Software Engineer Intern',
     organisation: 'OpenText Technologies',
     location:     'Bangalore, India',
-    period:       'Aug 2023 — Feb 2024',
-    duration:     '7 mos',
+    startDate:    '2023-08',
+    endDate:      '2024-02',
     logo:         '/assets/images/logos/opentext-logo.svg',
     logoBg:       'rgba(255,255,255,0.92)',
-    achievements: [
-      'Contributed to feature development, bug fixes, and client-specific enhancements for the OpenText AppWorks platform, improving application stability and overall user experience.',
-      'Investigated and resolved frontend and backend issues; developed and executed automated test cases to ensure platform reliability across multiple workflows and platform versions.',
+    tagline:      'Worked on features, bug fixes and automated tests for the OpenText AppWorks platform.',
+    bullets: [
+      'Built features and client-specific enhancements for the OpenText AppWorks platform.',
+      'Fixed frontend and backend issues and wrote automated tests across multiple platform versions.',
     ],
+    chips: ['Java', 'Spring Boot', 'JavaScript', 'Automated Testing', 'AppWorks'],
   },
 ]
 
