@@ -1,0 +1,341 @@
+/* ── Reset ─────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #06070d;
+  font-family: 'Sora', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection { background: rgba(168, 139, 255, 0.35); color: #fff; }
+
+/* ── Dark theme (default) ─────────────────────────────────────── */
+:root {
+  --bg:          radial-gradient(125% 100% at 50% 6%, #101013 0%, #08080a 52%, #040405 100%);
+  --text:        #ffffff;
+  --text2:       rgba(255, 255, 255, 0.74);
+  --text3:       rgba(255, 255, 255, 0.52);
+  --label:       rgba(255, 255, 255, 0.4);
+  --accent-text: #f4cedb;
+  /* Theme toggle (lotus) */
+  --toggle-petal:        #f2b8d6;
+  --toggle-petal-center: #f8d6e8;
+  --toggle-water:        #8fd1a8;
+  --toggle-moon:         #f4eef2;
+  --toggle-sun:          #f6c26b;
+  --accent2:     #ffd7e6;
+  --panel:       linear-gradient(135deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02));
+  --glass-soft:  rgba(255, 255, 255, 0.05);
+  --border2:     rgba(255, 255, 255, 0.15);
+  --lotus2:      rgba(255, 228, 238, 0.8);
+  --stem:        rgba(150, 172, 138, 0.7);
+  --btn-bg:      linear-gradient(135deg, #ffffff, #ffe4ee 55%, #ffcadd);
+  --btn-fg:      #181014;
+  --ambient-op:  1;
+
+  /* Lotus stem and pond (lotus stem component) */
+  --stem-top:           #e9b6d3;
+  --stem-mid:           #a9dcb8;
+  --stem-bottom:        #5f9f7c;
+  --stem-glow:          #8fd1a8;
+  --stem-glow-opacity:  0.45;
+  --stem-ghost:         rgba(143,209,168,.05);
+  --stem-tip:           #eafff1;
+  --tip-glow-opacity:   0.35;
+  --bud-fill:           rgba(246,200,225,.85);
+  --bud-stroke:         rgba(255,255,255,.4);
+  --bud-glow:           drop-shadow(0 0 6px rgba(242,184,214,.7));
+  --leaf-fill:          rgba(143,209,168,.55);
+  --leaf-stroke:        rgba(190,240,205,.5);
+  --leaf-vein:          rgba(220,255,230,.5);
+  --ripple:             #bef0d2;
+  --pond-lotus-fill:    rgba(246,205,228,.75);
+  --pond-lotus-stroke:  rgba(255,255,255,.35);
+  --reflection:         rgba(242,184,214,.18);
+
+  /* Connect pills (connect section component) */
+  --connect-chip-bg:           #1c1a1c;
+  --connect-chip-border:       #363236;
+  --connect-chip-text:         #d8d1d6;
+  --connect-icon:              #b9b1b7;
+  --connect-chip-bg-hover:     #252225;
+  --connect-chip-border-hover: #5a535a;
+  --connect-shadow-hover:      0 6px 18px rgba(0,0,0,.35);
+}
+
+/* ── Light theme ──────────────────────────────────────────────── */
+[data-theme="light"] {
+  --bg:          radial-gradient(125% 100% at 50% 6%, #ffffff 0%, #fafafa 55%, #f2f0f1 100%);
+  --text:        #111111;
+  --text2:       rgba(17, 17, 17, 0.7);
+  --text3:       rgba(17, 17, 17, 0.5);
+  --label:       rgba(17, 17, 17, 0.44);
+  --accent-text: #bd7390;
+  /* Theme toggle (lotus) */
+  --toggle-petal:        #d877a8;
+  --toggle-petal-center: #eea6c9;
+  --toggle-water:        #4e8a66;
+  --toggle-moon:         #3c3337;
+  --toggle-sun:          #e7a23b;
+  --accent2:     #cf85a3;
+  --panel:       linear-gradient(135deg, rgba(255,255,255,0.92), rgba(250,247,248,0.68));
+  --glass-soft:  rgba(17, 17, 17, 0.04);
+  --border2:     rgba(17, 17, 17, 0.12);
+  --lotus2:      rgba(255, 220, 232, 0.7);
+  --stem:        rgba(120, 146, 108, 0.6);
+  --btn-bg:      linear-gradient(135deg, #d98aa6, #c2718f);
+  --btn-fg:      #ffffff;
+  --ambient-op:  0.5;
+
+  --stem-top:           #e29ac0;
+  --stem-mid:           #7fb892;
+  --stem-bottom:        #4e8a66;
+  --stem-glow:          #7fb892;
+  --stem-glow-opacity:  0.20;
+  --stem-ghost:         rgba(78,138,102,.10);
+  --stem-tip:           #4e8a66;
+  --tip-glow-opacity:   0.25;
+  --bud-fill:           rgba(232,140,185,.9);
+  --bud-stroke:         rgba(180,80,130,.45);
+  --bud-glow:           drop-shadow(0 2px 4px rgba(192,98,143,.35));
+  --leaf-fill:          rgba(110,170,130,.6);
+  --leaf-stroke:        rgba(70,130,95,.6);
+  --leaf-vein:          rgba(255,255,255,.75);
+  --ripple:             #ffffff;
+  --pond-lotus-fill:    rgba(236,150,192,.92);
+  --pond-lotus-stroke:  rgba(180,80,130,.4);
+  --reflection:         rgba(192,98,143,.2);
+
+  --connect-chip-bg:           #ffffff;
+  --connect-chip-border:       #e6dce1;
+  --connect-chip-text:         #3c3337;
+  --connect-icon:              #7d7378;
+  --connect-chip-bg-hover:     #ffffff;
+  --connect-chip-border-hover: #d9a9c2;
+  --connect-shadow-hover:      0 6px 18px rgba(120,60,90,.12);
+}
+
+/* ── Keyframes ────────────────────────────────────────────────── */
+@keyframes ambient-glow {
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50%       { opacity: 0.85; transform: scale(1.08); }
+}
+
+@keyframes float-up-down {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-22px); }
+}
+
+/* Hero photo float + lotus glow pulse (disabled for reduced motion) */
+.hero-photo-float { animation: float-up-down 8s ease-in-out infinite; }
+.hero-lotus-glow  { animation: hero-glow-pulse 4.5s ease-in-out infinite; }
+@keyframes hero-glow-pulse {
+  0%, 100% { opacity: 0.6; }
+  50%       { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo-float, .hero-lotus-glow { animation: none; }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  50%       { transform: translateY(-14px) translateX(8px); }
+}
+
+@keyframes particle-drift {
+  0%   { transform: translateY(0) translateX(0); opacity: 0; }
+  10%  { opacity: var(--particle-opacity, 0.6); }
+  90%  { opacity: var(--particle-opacity, 0.6); }
+  100% { transform: translateY(-120vh) translateX(40px); opacity: 0; }
+}
+
+@keyframes spin-cw  { to { transform: rotate(360deg); } }
+@keyframes spin-ccw { to { transform: rotate(-360deg); } }
+
+/* ── Flowing stem scroll cue ─────────────────────────────────────── */
+@keyframes stem-flow {
+  0%   { transform: translateY(-100%); opacity: 0; }
+  18%  { opacity: 1; }
+  82%  { opacity: 1; }
+  100% { transform: translateY(210%); opacity: 0; }
+}
+
+@keyframes stem-label-pulse {
+  0%, 100% { opacity: 0.45; }
+  50%       { opacity: 0.85; }
+}
+
+@keyframes availability-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.55; transform: scale(0.82); }
+}
+
+@keyframes lotus-drift {
+  0%   { opacity: 0; transform: translateY(0) translateX(0) rotate(0deg); }
+  8%   { opacity: 0.62; }
+  88%  { opacity: 0.4; }
+  100% { opacity: 0; transform: translateY(-360px) translateX(22px) rotate(62deg); }
+}
+
+@keyframes ripple-scale {
+  0%   { transform: scale(0.06); opacity: 0.72; }
+  100% { transform: scale(1); opacity: 0; }
+}
+
+@keyframes lily-sway {
+  0%, 100% { transform: rotate(-2.5deg); }
+  50%       { transform: rotate(2.5deg); }
+}
+
+@keyframes firefly-glow {
+  0%, 100% { opacity: 0.05; }
+  50%       { opacity: 1; }
+}
+
+@keyframes firefly-drift {
+  0%   { transform: translate(0px,   0px); }
+  25%  { transform: translate(16px, -11px); }
+  50%  { transform: translate(7px,   6px); }
+  75%  { transform: translate(-10px, -5px); }
+  100% { transform: translate(0px,   0px); }
+}
+
+/* ── Utility hover classes ────────────────────────────────────── */
+.hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-2px);
+}
+
+.hover-lift-strong {
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease;
+}
+.hover-lift-strong:hover {
+  transform: translateY(-8px) scale(1.03);
+}
+
+.skill-key {
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.skill-key:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 0 #0c0e1d, 0 18px 34px rgba(124, 92, 255, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+.skill-key:active {
+  transform: translateY(5px);
+  box-shadow: 0 1px 0 #0c0e1d, 0 3px 9px rgba(0, 0, 0, 0.5);
+}
+
+
+/* ── Theme ripple rings and circular reveal (the theme service adds them) ── */
+.tt-ring {
+  position: fixed; z-index: 9999; pointer-events: none; border-radius: 50%;
+  border: 1.5px solid var(--toggle-petal, #f2b8d6); box-sizing: border-box;
+  transform: translate(-50%,-50%) scale(.12); opacity: 0;
+}
+
+/* Circular reveal: the new theme is clipped in from the button (the theme service animates the clip-path) */
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+/* While revealing, freeze other colour transitions so the new theme is shown at once */
+html.tt-revealing *:not(.tt-svg):not(.tt-svg *) { transition: none !important; }
+
+/* ═══════════════════════════════════════════════════════════════════
+   Creator Mode
+   Theme tokens are scoped to the app root while in Creator Mode
+   ([data-mode="creator"] + [data-theme]) so Developer Mode keeps its own
+   values for the shared names (--bg, --accent, …).
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── Tokens · dark (moonlit, white illuminated) ─────────────────── */
+[data-mode="creator"] {
+  --bg: #0f0d18;
+  --bg-gradient:
+    radial-gradient(1200px 700px at 50% -5%, rgba(255,255,255,.10), transparent 60%),
+    radial-gradient(900px 600px at 85% 30%, rgba(190,170,255,.07), transparent 60%),
+    radial-gradient(900px 600px at 10% 60%, rgba(255,200,230,.05), transparent 60%),
+    linear-gradient(180deg, #13101f 0%, #0f0d18 50%, #0c0b14 100%);
+  --ink: #f6f2fa; --muted: #bdb6c9; --muted-2: #8e88a0; --line: rgba(255,255,255,.10);
+  --accent: #f4d9ec; --accent-strong: #ffffff;
+  --name-gradient: linear-gradient(90deg, #ffffff, #f6d7ea, #d9ccff);
+  --photo-ring: conic-gradient(#ffffff, #f6d7ea, #d9ccff, #ffffff);
+  --photo-ring-glow: 0 0 50px rgba(255,255,255,.35);
+  --card-bg: rgba(255,255,255,.04); --card-border: rgba(255,255,255,.10); --card-shadow: none;
+  --btn-primary: linear-gradient(90deg, #ffffff, #f6e3f0); --btn-primary-text: #1a1426;
+  --btn-primary-glow: 0 0 28px rgba(255,255,255,.35);
+  --btn-secondary-bg: rgba(255,255,255,.06); --btn-secondary-text: #f1ecf6;
+  --chip-bg: rgba(255,255,255,.05); --chip-border: rgba(255,255,255,.14); --chip-text: #e8e2ef; --icon: #bdb6c9;
+  --lotus-petal: #ffffff; --lotus-center: #f6e3f0; --lotus-water: #cfd8ff;
+  --lotus-glow: drop-shadow(0 0 14px rgba(255,255,255,.65));
+  --stem: #dfe6ff; --stem-glow: rgba(255,255,255,.55);
+  --bokeh-opacity: 1;
+  /* component-level extras */
+  --tile-hover-shadow: 0 0 34px rgba(255,255,255,.16);
+  --stat-glow: 0 0 18px rgba(255,255,255,.45);
+
+  /* shared components (header, Connect pills) read these names */
+  --text: var(--ink);
+  --accent-text: var(--accent);
+  --connect-chip-bg: var(--chip-bg);
+  --connect-chip-border: var(--chip-border);
+  --connect-chip-text: var(--chip-text);
+  --connect-icon: var(--icon);
+  --connect-chip-bg-hover: var(--chip-bg);
+  --connect-chip-border-hover: var(--accent);
+  --connect-shadow-hover: 0 0 22px rgba(255,255,255,.10);
+}
+
+/* ── Tokens · light (dreamy Instagram pastel) ───────────────────── */
+[data-mode="creator"][data-theme="light"] {
+  --bg: #fff6f2;
+  --bg-gradient:
+    radial-gradient(900px 600px at 12% 8%, rgba(254,218,117,.35), transparent 60%),
+    radial-gradient(900px 650px at 88% 12%, rgba(214,41,118,.16), transparent 60%),
+    radial-gradient(1000px 700px at 75% 70%, rgba(150,47,191,.13), transparent 60%),
+    radial-gradient(900px 700px at 15% 80%, rgba(250,126,30,.14), transparent 60%),
+    linear-gradient(180deg, #fff4ee 0%, #fdeef5 50%, #f3eefe 100%);
+  --ink: #2a1b2c; --muted: #6c5a6d; --muted-2: #94819a; --line: rgba(120,60,110,.12);
+  --accent: #c13584; --accent-strong: #c13584;
+  --name-gradient: linear-gradient(90deg, #f58529, #dd2a7b, #8134af);
+  --photo-ring: conic-gradient(from 210deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5, #feda75);
+  --photo-ring-glow: 0 14px 40px rgba(214,41,118,.25);
+  --card-bg: rgba(255,255,255,.65); --card-border: rgba(255,255,255,.9); --card-shadow: 0 10px 30px rgba(150,60,120,.10);
+  --btn-primary: linear-gradient(90deg, #f58529, #dd2a7b, #8134af); --btn-primary-text: #ffffff;
+  --btn-primary-glow: 0 10px 26px rgba(221,42,123,.30);
+  --btn-secondary-bg: rgba(255,255,255,.7); --btn-secondary-text: #3c2a3d;
+  --chip-bg: rgba(255,255,255,.8); --chip-border: rgba(200,140,180,.30); --chip-text: #3c2a3d; --icon: #8b7690;
+  --lotus-petal: #dd2a7b; --lotus-center: #f6a3c7; --lotus-water: #8134af;
+  --lotus-glow: drop-shadow(0 6px 14px rgba(221,42,123,.25));
+  --stem: #b77ac8; --stem-glow: rgba(221,42,123,.25);
+  --bokeh-opacity: 0;
+  --tile-hover-shadow: 0 18px 40px rgba(193,53,132,.25);
+  --stat-glow: none;
+  --connect-shadow-hover: 0 8px 22px rgba(193,53,132,.14);
+}
+
+
+/* ═══ Header logo tokens (logo component) ════════════════════════════════════════ */
+[data-mode] {
+  /* Developer · dark */
+  --logo-ink: #f4eef2; --logo-accent: #f2b8d6; --logo-muted: #a39ba1;
+  --logo-petal: #f2b8d6; --logo-petal-center: #f8d6e8; --logo-water: #8fd1a8;
+  --logo-glow: none;
+}
+[data-mode][data-theme="light"] {
+  --logo-ink: #241c20; --logo-accent: #c0628f; --logo-muted: #7d7378;
+  --logo-petal: #d877a8; --logo-petal-center: #eea6c9; --logo-water: #4e8a66;
+}
+[data-mode="creator"] {
+  --logo-ink: #f6f2fa; --logo-accent: #f4d9ec; --logo-muted: #8e88a0;
+  --logo-petal: #ffffff; --logo-petal-center: #f6e3f0; --logo-water: #cfd8ff;
+  --logo-glow: drop-shadow(0 0 8px rgba(255,255,255,.5));
+}
+[data-mode="creator"][data-theme="light"] {
+  --logo-ink: #2a1b2c; --logo-accent: #c13584; --logo-muted: #94819a;
+  --logo-petal: #dd2a7b; --logo-petal-center: #f6a3c7; --logo-water: #8134af;
+  --logo-glow: none;
+}

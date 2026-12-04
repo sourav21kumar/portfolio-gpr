@@ -1,0 +1,5 @@
+/* ── Lotus icon (shared geometry, creator colours) ──────────────── */
+.lotus-icon { display: block; overflow: visible; filter: var(--lotus-glow); }
+.lotus-icon__petal  { fill: var(--lotus-petal); fill-opacity: .92; }
+.lotus-icon__center { fill: var(--lotus-center); }
+.lotus-icon__water  { fill: none; stroke: var(--lotus-water); stroke-width: 1.4; stroke-linecap: round; }

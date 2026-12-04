@@ -1,0 +1,29 @@
+<header class="site-header">
+  <app-logo [mode]="modeService.currentMode()" (logoClick)="scrollToTop()" />
+
+  <div class="site-header__controls">
+    <app-theme-toggle />
+
+    <button
+      type="button"
+      class="mode-switch"
+      [disabled]="modeService.isTransitioning()"
+      (click)="modeService.switchMode()"
+    >
+      @if (modeService.isDeveloperMode()) {
+        <span><span class="mode-switch__label">Creator Mode</span><span class="mode-switch__short-label">Creator</span></span>
+      } @else {
+        <span><span class="mode-switch__label">Developer Mode</span><span class="mode-switch__short-label">Developer</span></span>
+      }
+      <span
+        class="mode-switch__orb"
+        [class.mode-switch__orb--creator]="modeService.isDeveloperMode()"
+        [class.mode-switch__orb--developer]="!modeService.isDeveloperMode()"
+      >
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </span>
+    </button>
+  </div>
+</header>

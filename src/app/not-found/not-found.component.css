@@ -1,0 +1,18 @@
+.not-found {
+  position: relative; z-index: 2; min-height: 100vh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 14px; padding: 120px 24px 80px; text-align: center;
+}
+.not-found__code { margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--text3); letter-spacing: 3px; }
+.not-found__title {
+  margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600;
+  font-size: clamp(38px, 6vw, 64px); line-height: 1.05; color: var(--text);
+}
+.not-found__text { margin: 0; font-size: 16px; color: var(--text2); }
+.not-found__links { display: flex; gap: 12px; margin-top: 12px; flex-wrap: wrap; justify-content: center; }
+.not-found__link {
+  padding: 11px 22px; border-radius: 999px; border: 1px solid var(--border2);
+  background: var(--glass-soft); color: var(--text); text-decoration: none; font-size: 14px;
+  transition: transform .3s ease, border-color .3s ease;
+}
+.not-found__link:hover, .not-found__link:focus-visible { transform: translateY(-1px); border-color: var(--accent, var(--text2)); outline: none; }

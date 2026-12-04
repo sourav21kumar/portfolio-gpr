@@ -1,0 +1,10 @@
+.app-frame {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+  font-family: 'Sora', system-ui, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  transition: background 0.8s ease;
+}

@@ -1,0 +1,14 @@
+<svg
+  [attr.class]="('lotus-icon ' + extraClass()).trim()"
+  viewBox="0 0 24 24"
+  [attr.width]="size()"
+  [attr.height]="size()"
+  aria-hidden="true"
+  focusable="false"
+>
+  @for (angle of petalAngles; track angle) {
+    <path [attr.d]="petalPath" [attr.transform]="'rotate(' + angle + ' 12 17)'" class="lotus-icon__petal" />
+  }
+  <path [attr.d]="centerPath" class="lotus-icon__center" />
+  <path [attr.d]="waterPath" class="lotus-icon__water" />
+</svg>

@@ -1,0 +1,55 @@
+.logo {
+  --logo-size: 21px; --logo-icon: 26px;
+  --logo-color-dur: .4s;
+  --logo-bloom-dur: .3s; --logo-spring: cubic-bezier(.34,1.4,.64,1);
+  display: inline-flex; align-items: center; gap: 10px; min-width: 0;
+  white-space: nowrap; text-decoration: none; border-radius: 8px; padding: 2px 4px; margin: -2px -4px;
+}
+.logo:focus-visible { outline: 2px solid var(--logo-accent); outline-offset: 3px; }
+.logo__icon {
+  width: var(--logo-icon); height: var(--logo-icon); flex-shrink: 0; overflow: visible;
+  filter: var(--logo-glow); transition: filter var(--logo-color-dur) ease;
+}
+.logo__petal {
+  fill: var(--logo-petal);
+  transform-box: view-box; transform-origin: 12px 17px; transform: rotate(var(--petal-angle));
+  transition: fill var(--logo-color-dur) ease, transform var(--logo-bloom-dur) var(--logo-spring);
+}
+.logo__petal--center { fill: var(--logo-petal-center); }
+.logo__water {
+  fill: none; stroke: var(--logo-water); stroke-width: 1.4; stroke-linecap: round;
+  transition: stroke var(--logo-color-dur) ease;
+}
+.logo:hover .logo__petal--outer,
+.logo:focus-visible .logo__petal--outer { transform: rotate(calc(var(--petal-angle) + var(--petal-bloom))); }
+
+.logo__name {
+  font-family: 'Cormorant Garamond', serif; font-size: var(--logo-size); line-height: 1;
+  letter-spacing: .2px; white-space: nowrap;
+}
+.logo__first { font-weight: 600; color: var(--logo-ink); transition: color var(--logo-color-dur) ease; }
+.logo__last  { font-style: italic; font-weight: 500; color: var(--logo-accent); transition: color var(--logo-color-dur) ease; }
+
+.logo__tag {
+  display: inline-flex; padding: 2px 8px; border-radius: 999px;
+  font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1.4;
+  color: var(--logo-muted);
+  border: 1px solid color-mix(in srgb, var(--logo-ink) 18%, transparent);
+  transition: color var(--logo-color-dur) ease, border-color var(--logo-color-dur) ease;
+}
+.logo__tag-text { animation: logo-tag-in .15s ease both; }
+@keyframes logo-tag-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* Tight screens: smaller lockup, then drop the tag, then the surname */
+@media (max-width: 479px) {
+  .logo { --logo-size: 18px; --logo-icon: 22px; }
+  .logo__tag { display: none; }
+}
+@media (max-width: 359px) {
+  .logo__last { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo__petal { transition: fill var(--logo-color-dur) ease; }
+  .logo:hover .logo__petal--outer, .logo:focus-visible .logo__petal--outer { transform: rotate(var(--petal-angle)); }
+  .logo__tag-text { animation: none; }
+}

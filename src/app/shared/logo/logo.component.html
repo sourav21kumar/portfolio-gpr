@@ -1,0 +1,27 @@
+<a href="#top" class="logo" aria-label="Gayani Polireddy, home" (click)="handleClick($event)">
+  <svg class="logo__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    @for (petal of petals; track petal.angle) {
+      <path
+        [attr.d]="petalPath"
+        class="logo__petal"
+        [class.logo__petal--outer]="petal.isOuter"
+        [style.--petal-angle]="petal.angle + 'deg'"
+        [style.--petal-bloom]="petal.isOuter ? (petal.angle < 0 ? -4 : 4) + 'deg' : '0deg'"
+      />
+    }
+    <path [attr.d]="centerPath" class="logo__petal logo__petal--center" style="--petal-angle: 0deg" />
+    <path [attr.d]="waterPath" class="logo__water" />
+  </svg>
+
+  <span class="logo__name" aria-hidden="true">
+    <span class="logo__first">Gayani</span>
+    <span class="logo__last"> Polireddy</span>
+  </span>
+
+  <!-- NOTE: The tag text is created again when the mode changes. The text then fades in. -->
+  <span class="logo__tag" aria-hidden="true">
+    @for (tagMode of [mode()]; track tagMode) {
+      <span class="logo__tag-text">{{ tagMode === 'creator' ? 'creator' : 'dev' }}</span>
+    }
+  </span>
+</a>

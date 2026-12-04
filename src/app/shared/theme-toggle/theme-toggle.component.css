@@ -1,0 +1,61 @@
+/* ─── Theme toggle: lotus bud (dark) → bloom (light) ─────────────── */
+.tt {
+  --tt-spring:     cubic-bezier(.34,1.4,.64,1);
+  --tt-petal-dur:  .6s;
+  --tt-celest-dur: .5s;
+  --tt-fade-dur:   .4s;
+  --tt-color-dur:  .4s;
+  --tt-hover-dur:  .2s;
+  width: 40px; height: 40px; padding: 0; border-radius: 50%;
+  border: 1px solid var(--border2);
+  background: var(--glass-soft);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  color: var(--text2); cursor: pointer;
+  display: grid; place-items: center;
+  transition: transform var(--tt-hover-dur) ease, border-color var(--tt-hover-dur) ease, box-shadow var(--tt-hover-dur) ease;
+}
+.tt:hover, .tt:focus-visible { transform: translateY(-1px); border-color: var(--toggle-petal); }
+.tt:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--toggle-petal); }
+.tt-svg { display: block; overflow: visible; }
+
+.tt-petal { transform-box: view-box; transform-origin: 12px 17px; fill: var(--toggle-petal); fill-opacity: .9; }
+.tt-petal--c { fill: var(--toggle-petal-center); fill-opacity: 1; }
+.tt-water { fill: none; stroke: var(--toggle-water); stroke-width: 1.4; stroke-linecap: round; }
+.tt-moon  { fill: var(--toggle-moon); }
+.tt-sun   { fill: var(--toggle-sun); stroke: var(--toggle-sun); stroke-width: 1.1; stroke-linecap: round; }
+.tt-moon, .tt-sun { transform-box: view-box; transform-origin: 20px 4px; }
+
+/* Dark: closed bud + moon */
+.tt-petal--c  { transform: rotate(0deg)  scaleX(.55); }
+.tt-petal--i1 { transform: rotate(-8deg) scaleX(.6); }
+.tt-petal--i2 { transform: rotate(8deg)  scaleX(.6); }
+.tt-petal--o1 { transform: rotate(-8deg) scale(0); }
+.tt-petal--o2 { transform: rotate(8deg)  scale(0); }
+.tt-moon { opacity: 1; transform: none; }
+.tt-sun  { opacity: 0; transform: scale(.3) rotate(-40deg); }
+
+/* Light: open bloom + sun */
+.tt--light .tt-petal--c  { transform: rotate(0deg)   scale(1); }
+.tt--light .tt-petal--i1 { transform: rotate(-30deg) scale(1); }
+.tt--light .tt-petal--i2 { transform: rotate(30deg)  scale(1); }
+.tt--light .tt-petal--o1 { transform: rotate(-62deg) scale(1); }
+.tt--light .tt-petal--o2 { transform: rotate(62deg)  scale(1); }
+.tt--light .tt-moon { opacity: 0; transform: scale(.3) rotate(40deg); }
+.tt--light .tt-sun  { opacity: 1; transform: none; }
+
+/* Transitions only after first paint (no flash on load) */
+.tt.theme-ready .tt-petal { transition: transform var(--tt-petal-dur) var(--tt-spring), fill var(--tt-color-dur) ease; }
+.tt.theme-ready .tt-water { transition: stroke var(--tt-color-dur) ease; }
+.tt.theme-ready .tt-moon,
+.tt.theme-ready .tt-sun {
+  transition: transform var(--tt-celest-dur) var(--tt-spring), opacity var(--tt-fade-dur) ease,
+              fill var(--tt-color-dur) ease, stroke var(--tt-color-dur) ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tt, .tt:hover, .tt:focus-visible { transform: none; }
+  .tt.theme-ready .tt-petal,
+  .tt.theme-ready .tt-water,
+  .tt.theme-ready .tt-moon,
+  .tt.theme-ready .tt-sun { transition: opacity .2s ease; }
+}
