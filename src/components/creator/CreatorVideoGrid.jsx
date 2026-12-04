@@ -59,6 +59,7 @@ function VideoTile({ video, span, layout }) {
           src={inView ? reelEmbedUrl(video.code) : undefined}
           title={`Instagram video: ${video.caption}`}
           scrolling="no"
+          loading="lazy"
           allowtransparency="true"
           allow="autoplay; clipboard-write; encrypted-media; picture-in-picture"
           style={{ width: crop.width, height: crop.height, left: crop.left, top: crop.top }}

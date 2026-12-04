@@ -253,7 +253,7 @@ function ConnectPill({ link }) {
       <a
         className="cn-pill"
         href={url}
-        {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+        {...(external ? { target: '_blank', rel: 'me noopener noreferrer' } : {})}
         style={{ '--brand-dark': color.dark, '--brand-light': color.light,
                  ...(color.creatorDark ? { '--brand-creator-dark': color.creatorDark } : {}) }}
       >

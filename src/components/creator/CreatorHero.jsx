@@ -13,7 +13,10 @@ export default function CreatorHero({ onSwitchMode }) {
 
       {/* Portrait with theme ring */}
       <RevealWrapper from="scale(.85)" className="cr-photo">
-        <img src={ownerProfile.creatorPortrait} alt={ownerProfile.name} />
+        <img
+          src={ownerProfile.creatorPortrait} alt={ownerProfile.name}
+          width={150} height={150} loading="eager" fetchpriority="high"
+        />
       </RevealWrapper>
 
       <h1 className="cr-name">Gayani, on screen</h1>

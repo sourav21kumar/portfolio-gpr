@@ -67,7 +67,7 @@ function RoleCard({ role }) {
       <div className="jrn-card" data-stem-avoid="box">
         <header className="jrn-head">
           <div className="jrn-logo" style={{ background: role.logoBg ?? 'var(--glass-soft)' }}>
-            <img src={role.logo} alt="" />
+            <img src={role.logo} alt={`${role.organisation} logo`} width={72} height={42} loading="lazy" />
           </div>
           <div className="jrn-id">
             <h3 id={headingId} className="jrn-title">{role.role}</h3>

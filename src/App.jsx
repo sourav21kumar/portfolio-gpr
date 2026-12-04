@@ -22,6 +22,7 @@ import LotusStem             from './components/shared/LotusStem.jsx'
 
 import { downloadResume }    from './utils/downloadResume.js'
 import { loadTheme, saveTheme } from './utils/themeStorage.js'
+import { applySeo, modeFromPath, ROUTE_PATHS } from './utils/seo.js'
 import {
   careerTimeline,
   journeySummary,
@@ -66,12 +67,35 @@ function portfolioReducer(state, action) {
 
 /* ── Root component ──────────────────────────────────────────── */
 export default function App() {
-  const [state, dispatch] = useReducer(portfolioReducer, initialState, init => ({ ...init, theme: loadTheme() }))
+  const [state, dispatch] = useReducer(portfolioReducer, initialState, init => ({
+    ...init,
+    mode:  modeFromPath(window.location.pathname),   // '/' = Developer, '/creator' = Creator
+    theme: loadTheme(),
+  }))
 
   const isDeveloperMode = state.mode === 'dev'
   const isLightTheme    = state.theme === 'light'
 
   useEffect(() => { saveTheme(state.theme) }, [state.theme])
+
+  /* Routing: each mode has its own URL and head tags.
+     Mode switches push a history entry; Back/Forward switch instantly. */
+  useEffect(() => {
+    const path = ROUTE_PATHS[state.mode]
+    if (modeFromPath(window.location.pathname) !== state.mode) {
+      window.history.pushState({ mode: state.mode }, '', path)
+    }
+    applySeo(state.mode)
+  }, [state.mode])
+
+  useEffect(() => {
+    const onPopState = () => {
+      dispatch({ type: 'SWAP_MODE', targetMode: modeFromPath(window.location.pathname) })
+      window.scrollTo({ top: 0, behavior: 'auto' })
+    }
+    window.addEventListener('popstate', onPopState)
+    return () => window.removeEventListener('popstate', onPopState)
+  }, [])
 
   const switchMode = useCallback(() => {
     if (state.transitioning) return

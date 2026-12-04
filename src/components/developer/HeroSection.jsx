@@ -153,6 +153,10 @@ export default function HeroSection({ onScrollToJourney, onSwitchMode, onDownloa
           <img
             src={ownerProfile.portrait}
             alt={ownerProfile.name}
+            width={240}
+            height={240}
+            loading="eager"
+            fetchpriority="high"
             style={{
               width:          '100%',
               height:         '100%',
