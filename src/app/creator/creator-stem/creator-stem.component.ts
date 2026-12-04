@@ -72,7 +72,8 @@ export class CreatorStemComponent {
       const svg = this.stem().nativeElement;
       const path = this.stemPath().nativeElement;
       const lotus = this.endLotus().nativeElement;
-      const main = svg.parentElement;
+      // NOTE: The host element uses display: contents. Measure in the main element around it.
+      const main = svg.closest<HTMLElement>('main');
       if (!main) {
         return;
       }
