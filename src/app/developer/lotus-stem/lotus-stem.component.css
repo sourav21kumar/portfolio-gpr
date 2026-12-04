@@ -1,0 +1,26 @@
+/* ── Lotus stem → pond overlay ────────────────────────────────────── */
+.ls-overlay {
+  position: absolute; top: 0; left: 0; width: 100%; height: 0;
+  pointer-events: none; z-index: 2; overflow: hidden;
+}
+.ls-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ls-ghost { fill: none; stroke: var(--stem-ghost); stroke-linecap: round; }
+.ls-glow  { fill: none; stroke: var(--stem-glow); stroke-linecap: round; stroke-dasharray: 1000 1000; }
+.ls-glow--inner { opacity: calc(var(--stem-glow-opacity) * 0.55); }
+.ls-glow--outer { opacity: calc(var(--stem-glow-opacity) * 0.22); }
+.ls-main  { fill: none; stroke: url(#ls-stem-gradient); stroke-linecap: round; stroke-dasharray: 1000 1000; }
+.ls-tip       { fill: var(--stem-tip); }
+.ls-tip-glow  { fill: url(#ls-tip-gradient); opacity: var(--tip-glow-opacity); }
+
+.ls-bud-petal  { fill: var(--bud-fill); stroke: var(--bud-stroke); stroke-width: .6; }
+.ls-bud-heart  { fill: var(--stem-mid); }
+.ls-bud        { transition: filter .4s ease; }
+.ls-bud.is-open { filter: var(--bud-glow); }
+
+.ls-leaf-blade { fill: var(--leaf-fill); stroke: var(--leaf-stroke); stroke-width: .7; }
+.ls-leaf-vein  { fill: none; stroke: var(--leaf-vein); stroke-width: .7; stroke-linecap: round; }
+
+.ls-ripple      { fill: none; stroke: var(--ripple); stroke-width: 1.1; }
+.ls-reflection  { fill: var(--reflection); }
+.ls-pond-petal  { fill: var(--pond-lotus-fill); stroke: var(--pond-lotus-stroke); stroke-width: .6; }
+.ls-pond-heart  { fill: #ffd98a; }

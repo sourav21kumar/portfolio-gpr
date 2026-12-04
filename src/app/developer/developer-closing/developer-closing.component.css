@@ -1,0 +1,101 @@
+.developer-closing {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 72px 24px 108px;
+  overflow: hidden;
+}
+
+/* Soft glow behind the closing text */
+.developer-closing__glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 860px;
+  height: 480px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(244,206,219,0.042) 0%, transparent 62%);
+  pointer-events: none;
+}
+
+.developer-closing__petal {
+  position: absolute;
+  bottom: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.developer-closing__quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(22px, 3.2vw, 37px);
+  color: var(--accent-text);
+  max-width: 640px;
+  margin: 0 auto 13px;
+  line-height: 1.44;
+  letter-spacing: 0.01em;
+}
+
+.developer-closing__subtitle {
+  font-family: 'Sora', sans-serif;
+  font-size: 13px;
+  color: var(--label);
+  max-width: 340px;
+  margin: 0 auto 48px;
+  line-height: 1.72;
+  letter-spacing: 0.025em;
+}
+
+/* The button colors show clearly on the white (light) and the near-black (dark) backgrounds. */
+.developer-closing__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 14px 30px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(244,206,219,0.2);
+  cursor: pointer;
+  font-family: 'Sora', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: var(--accent-text);
+  background: rgba(244,206,219,0.055);
+  box-shadow: none;
+  transition: all 0.38s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform: none;
+}
+
+.developer-closing__button:hover {
+  border-color: rgba(244,206,219,0.55);
+  color: #fff;
+  background: linear-gradient(135deg,rgba(244,206,219,0.22),rgba(220,130,175,0.16));
+  box-shadow: 0 0 52px rgba(244,206,219,0.16), 0 8px 36px rgba(180,80,130,0.14);
+  transform: translateY(-3px);
+}
+
+[data-theme="light"] .developer-closing__button {
+  border-color: rgba(158,75,115,0.35);
+  color: #9e4b73;
+  background: rgba(158,75,115,0.06);
+}
+
+[data-theme="light"] .developer-closing__button:hover {
+  border-color: rgba(158,75,115,0.65);
+  color: #6a1e48;
+  background: rgba(158,75,115,0.12);
+  box-shadow: 0 0 40px rgba(158,75,115,0.18), 0 8px 28px rgba(140,60,100,0.14);
+}
+
+.developer-closing__icon {
+  opacity: 0.5;
+  transition: opacity 0.3s, transform 0.38s;
+  transform: none;
+  flex-shrink: 0;
+}
+
+.developer-closing__button:hover .developer-closing__icon {
+  opacity: 1;
+  transform: rotate(22deg) scale(1.14);
+}

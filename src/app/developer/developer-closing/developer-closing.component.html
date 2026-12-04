@@ -1,0 +1,43 @@
+<section data-stem-avoid="text" class="developer-closing">
+  <div class="developer-closing__glow"></div>
+
+  @for (petal of petals; track $index) {
+    <div class="developer-closing__petal" [style.left]="petal.left" [style.animation]="petal.animation">
+      <svg viewBox="0 0 18 28" [attr.width]="petal.width" [attr.height]="petal.height" style="display: block" [style.transform]="petal.transform">
+        <path d="M9 27 C4 20 3 11 9 1 C15 11 14 20 9 27Z" fill="rgba(244,206,219,0.58)" />
+      </svg>
+    </div>
+  }
+
+  <div appReveal style="margin-bottom: 22px">
+    <svg viewBox="0 0 80 66" width="58" height="48" style="display: block; margin: 0 auto">
+      <defs>
+        <linearGradient id="lo-g" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f4cedb" stop-opacity="0.96" />
+          <stop offset="100%" stop-color="#ffd7e6" stop-opacity="0.14" />
+        </linearGradient>
+      </defs>
+      @for (angle of petalAngles; track angle) {
+        <path d="M40 43 C35 31 35 15 40 2 C45 15 45 31 40 43Z" fill="url(#lo-g)" [attr.transform]="'rotate(' + angle + ' 40 43)'" />
+      }
+      @for (angle of innerPetalAngles; track angle) {
+        <path d="M40 43 C37 34 37 23 40 15 C43 23 43 34 40 43Z" fill="url(#lo-g)" [attr.transform]="'rotate(' + angle + ' 40 43)'" opacity="0.58" />
+      }
+      <circle cx="40" cy="43" r="5.5" fill="rgba(255,215,230,0.38)" />
+      <circle cx="40" cy="43" r="2.8" fill="#f4cedb" />
+    </svg>
+  </div>
+
+  <div appReveal class="developer-closing__quote">"I build things that work. I tell stories that stay."</div>
+
+  <div appReveal class="developer-closing__subtitle">I live at the intersection of logic and art.</div>
+
+  <div appReveal>
+    <button type="button" class="developer-closing__button" (click)="modeSwitch.emit()">Meet the creator in me<svg viewBox="0 0 20 20" width="16" height="16" class="developer-closing__icon">
+        @for (angle of petalAngles; track angle) {
+          <path d="M10 13 C7.4 8.6 7.4 3.6 10 0.5 C12.6 3.6 12.6 8.6 10 13Z" fill="currentColor" opacity="0.88" [attr.transform]="'rotate(' + angle + ' 10 13)'" />
+        }
+        <circle cx="10" cy="13" r="2.2" fill="currentColor" />
+      </svg></button>
+  </div>
+</section>

@@ -1,0 +1,102 @@
+<section data-section="professional-journey" class="jrn" aria-labelledby="jrn-heading">
+  <div appReveal style="text-align: center" data-stem-avoid="text">
+    <div class="jrn-eyebrow">career path</div>
+    <h2 id="jrn-heading" class="jrn-heading">Professional journey</h2>
+    <p class="jrn-subtitle">The teams, the problems, and the lessons that shaped the engineer I am today.</p>
+    <div class="jrn-badge">
+      <span>{{ summary.experience }}</span>
+      <span class="jrn-badge-sep" aria-hidden="true">·</span>
+      <span class="jrn-badge-dot" aria-hidden="true"></span>
+      <span>{{ summary.availability }}</span>
+    </div>
+  </div>
+
+  <!-- The left gutter of the timeline holds the lotus stem. -->
+  <div class="jrn-timeline">
+    @for (view of roles; track view.role.id) {
+      <article
+        appReveal
+        [revealFrom]="'translateY(24px)'"
+        class="jrn-role"
+        [class.jrn-role--compact]="view.role.isCompact"
+        data-jrn-role="true"
+        [attr.aria-labelledby]="view.headingId"
+      >
+        <div class="jrn-card" data-stem-avoid="box">
+          <header class="jrn-head">
+            <div class="jrn-logo" [style.background]="view.role.logoBackground">
+              <img [src]="view.role.logo" [alt]="view.role.organisation + ' logo'" width="72" height="42" loading="lazy" />
+            </div>
+            <div class="jrn-id">
+              <h3 [id]="view.headingId" class="jrn-title">{{ view.role.role }}</h3>
+              <p class="jrn-org">{{ view.role.organisation }} · {{ view.role.location }}</p>
+            </div>
+            <div class="jrn-dates">
+              <span class="jrn-period"><time [attr.datetime]="view.role.startDate">{{ view.startLabel }}</time> — @if (view.role.endDate) {<time [attr.datetime]="view.role.endDate">{{ view.endLabel }}</time>} @else {<ng-container>{{ view.endLabel }}</ng-container>}</span>
+              <span class="jrn-pill">{{ view.duration }}</span>
+            </div>
+          </header>
+
+          @if (view.role.tagline) {
+            <p class="jrn-tagline">{{ view.role.tagline }}</p>
+          }
+
+          @if (view.bulletGroups) {
+            <div class="jrn-groups">
+              @for (group of view.bulletGroups; track group.label) {
+                <div class="jrn-group">
+                  <h4 class="jrn-group-label">{{ group.label }}</h4>
+                  <ul class="jrn-bullets">
+                    @for (bullet of group.bullets; track bullet.key) {
+                      <li>
+                        <span class="jrn-dot" aria-hidden="true"></span>
+                        <span>@for (part of bullet.parts; track $index) {@if (part.isHighlighted) {<strong>{{ part.text }}</strong>} @else {<ng-container>{{ part.text }}</ng-container>}}</span>
+                      </li>
+                    }
+                  </ul>
+                </div>
+              }
+            </div>
+          } @else {
+            <ul class="jrn-bullets">
+              @for (bullet of view.bullets; track bullet.key) {
+                <li>
+                  <span class="jrn-dot" aria-hidden="true"></span>
+                  <span>@for (part of bullet.parts; track $index) {@if (part.isHighlighted) {<strong>{{ part.text }}</strong>} @else {<ng-container>{{ part.text }}</ng-container>}}</span>
+                </li>
+              }
+            </ul>
+          }
+
+          <ul class="jrn-chips" aria-label="Technologies">
+            @for (chip of view.role.chips; track chip) {
+              <li class="jrn-chip">{{ chip }}</li>
+            }
+          </ul>
+        </div>
+      </article>
+    }
+  </div>
+
+  <p class="jrn-cta" data-stem-avoid="text">“Let’s work together.”<a [href]="resumeURL" [attr.download]="resumeFileName">Download my resume <span aria-hidden="true">→</span></a></p>
+
+  <div class="jrn-sec-divider">
+    <div class="jrn-sec-line" style="background: linear-gradient(90deg, transparent, var(--border2))"></div>
+    <span class="jrn-eyebrow" style="margin: 0">education</span>
+    <div class="jrn-sec-line" style="background: linear-gradient(90deg, var(--border2), transparent)"></div>
+  </div>
+  <div appReveal class="jrn-edu-head" data-stem-avoid="text">
+    <h3 class="jrn-edu-heading">The foundation</h3>
+    <p class="jrn-edu-sub">Where the curiosity for engineering first took root.</p>
+  </div>
+  <div appReveal>
+    <div class="jrn-card jrn-edu-card" data-stem-avoid="box">
+      <h3 class="jrn-title jrn-edu-title">{{ education.degree }}</h3>
+      <p class="jrn-org">{{ education.institution }} · {{ education.location }}</p>
+      <div class="jrn-dates jrn-edu-dates">
+        <span class="jrn-period">{{ education.period }}</span>
+        <span class="jrn-pill">GPA · {{ education.gpa }}</span>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,30 @@
+<section class="ts" aria-labelledby="ts-heading">
+  <div appReveal style="margin-bottom: 48px; text-align: center" data-stem-avoid="text">
+    <div style="font-family: 'JetBrains Mono',monospace; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--accent2); margin-bottom: 16px">Engineering</div>
+    <h2 id="ts-heading" style="font-family: 'Cormorant Garamond',serif; font-weight: 500; font-size: clamp(36px,5.2vw,62px); line-height: 1.02; margin: 0 0 18px; letter-spacing: -.5px; color: var(--text)">Tech stack</h2>
+    <p style="font-family: 'Cormorant Garamond',serif; font-style: italic; font-size: clamp(17px,2vw,21px); color: var(--text2); margin: 0; line-height: 1.5">The tools I've shipped real products with.</p>
+  </div>
+
+  <div class="ts-rows" data-stem-avoid="box">
+    @for (category of categories; track category.id; let index = $index) {
+      <div appReveal class="ts-row" [revealFrom]="'translateY(14px)'" [revealDelayMs]="index * rowRevealStaggerMs">
+        <h3 class="ts-label" [id]="'ts-cat-' + category.id">{{ category.label }}</h3>
+        <ul class="ts-chips" [attr.aria-labelledby]="'ts-cat-' + category.id">
+          @for (item of category.items; track item.name) {
+            <li class="ts-chip" [style.--brand]="item.color">
+              <svg
+                class="ts-icon"
+                [class.ts-icon--dot]="item.icon === 'dot'"
+                [attr.viewBox]="item.icon === 'dot' ? '8 8 8 8' : '0 0 24 24'"
+                fill="currentColor"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path [attr.d]="icons[item.icon]" />
+              </svg>{{ item.name }}</li>
+          }
+        </ul>
+      </div>
+    }
+  </div>
+</section>

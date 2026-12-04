@@ -1,1 +1,18 @@
-<main>DeveloperPageComponent</main>
+<main id="developer-content" tabindex="-1" class="developer-content">
+  <div id="section-hero">
+    <app-hero-section (journeyClick)="scrollToJourney()" />
+  </div>
+  <div id="section-journey">
+    <app-professional-journey />
+  </div>
+  <div id="section-stack">
+    <app-tech-stack />
+  </div>
+  <app-developer-closing (modeSwitch)="modeService.switchMode()" />
+  <div id="section-connect">
+    <app-site-footer [isCreatorMode]="false" />
+  </div>
+  <!-- The decorative lotus stem is above the section backgrounds. A mask keeps it off the text. -->
+  <app-lotus-stem [budCount]="budCount" />
+  <app-section-navigation />
+</main>

@@ -1,0 +1,36 @@
+<div aria-hidden="true" class="hero-lotus" [style.opacity]="palette().opacity">
+  <svg width="0" height="0" style="position: absolute" focusable="false">
+    <defs>
+      <radialGradient [attr.id]="gradientId()" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="100">
+        <stop offset="0%" [attr.stop-color]="palette().stops[0]" />
+        <stop offset="45%" [attr.stop-color]="palette().stops[1]" />
+        <stop offset="80%" [attr.stop-color]="palette().stops[2]" />
+        <stop offset="100%" [attr.stop-color]="palette().stops[3]" />
+      </radialGradient>
+    </defs>
+  </svg>
+
+  <div data-hero-lotus="true" class="hero-lotus__stage">
+    @for (layer of layerShapes; track $index) {
+      <svg #layer viewBox="-100 -100 200 200" focusable="false" class="hero-lotus__layer">
+        @for (rotation of layer.rotations; track $index) {
+          <path
+            [attr.d]="layer.path"
+            [attr.transform]="rotation"
+            [attr.fill]="petalFill()"
+            [attr.fill-opacity]="layer.alpha"
+            [attr.stroke]="palette().stroke"
+            stroke-width="0.35"
+          />
+        }
+      </svg>
+    }
+
+    <div #glow class="hero-lotus__glow">
+      <div class="hero-lotus-glow hero-lotus__glow-fill" [style.background]="glowBackground()"></div>
+    </div>
+  </div>
+</div>
+
+<!-- The grain is above the flower and below the hero text. -->
+<app-grain-overlay [opacity]="0.17" blendMode="screen" [zIndex]="1" />

@@ -1,0 +1,44 @@
+.hero-lotus {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 90% 82% at 50% 46%, black 48%, transparent 88%);
+  mask-image: radial-gradient(ellipse 90% 82% at 50% 46%, black 48%, transparent 88%);
+}
+
+/* A square stage at the hero center. The stage is about 95% of the hero height and never wider than the screen. */
+.hero-lotus__stage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  height: min(95%, 100vw);
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+}
+
+.hero-lotus__layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  will-change: transform, opacity;
+  opacity: 0;
+}
+
+.hero-lotus__glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 18%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  will-change: opacity;
+}
+
+.hero-lotus__glow-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}

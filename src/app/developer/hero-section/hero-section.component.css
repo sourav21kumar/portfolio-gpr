@@ -1,0 +1,213 @@
+.hero-section {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 140px clamp(20px, 6vw, 60px) 110px;
+}
+
+/* The hero motion writes the transform and the opacity of the content. */
+.hero-section__content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* The hero motion scales the portrait on scroll. The inner frame floats. */
+.hero-section__photo {
+  margin-bottom: 38px;
+  will-change: transform;
+}
+
+.hero-section__photo-frame {
+  position: relative;
+  width: min(60vw, 240px);
+  height: min(60vw, 240px);
+  border-radius: 50%;
+  padding: 5px;
+  background: conic-gradient(from 210deg, #ffffff, #ffe1ec, #ffc6db, #ffffff, #ffd9e6, #ffffff);
+  box-shadow: 0 0 52px rgba(255,222,236,.45), 0 18px 60px rgba(0,0,0,.55);
+}
+
+.hero-section__photo-clip {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid #050505;
+}
+
+.hero-section__photo-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 26%;
+}
+
+.hero-section__text {
+  position: relative;
+  max-width: 660px;
+}
+
+/* Role chips */
+.hero-section__chips {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 26px;
+}
+
+.hero-chip {
+  --hero-chip-background: rgba(255,198,219,0.09);
+  --hero-chip-border: rgba(255,198,219,0.35);
+  --hero-chip-background-hover: rgba(255,198,219,0.16);
+  --hero-chip-border-hover: rgba(255,198,219,0.55);
+  --hero-chip-shadow: 0 2px 18px rgba(255,198,219,0.14), inset 0 1px 0 rgba(255,255,255,0.08);
+  --hero-chip-shadow-hover: 0 4px 22px rgba(255,198,219,0.28), inset 0 1px 0 rgba(255,255,255,0.10);
+  --hero-chip-text: rgba(255,235,245,1);
+  --hero-chip-icon: #ffb3d0;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: var(--hero-chip-background);
+  border: 1px solid var(--hero-chip-border);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--hero-chip-shadow);
+  font-family: 'Sora', sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  color: var(--hero-chip-text);
+  cursor: default;
+  transition: background .25s, border-color .25s, box-shadow .25s;
+  transform: none;
+}
+
+[data-theme="light"] .hero-chip {
+  --hero-chip-background: rgba(140,25,70,0.08);
+  --hero-chip-border: rgba(140,25,70,0.32);
+  --hero-chip-background-hover: rgba(140,25,70,0.14);
+  --hero-chip-border-hover: rgba(140,25,70,0.50);
+  --hero-chip-shadow: 0 2px 14px rgba(140,25,70,0.10), inset 0 1px 0 rgba(255,255,255,0.5);
+  --hero-chip-shadow-hover: 0 4px 18px rgba(140,25,70,0.20), inset 0 1px 0 rgba(255,255,255,0.6);
+  --hero-chip-text: rgba(100,10,48,1);
+  --hero-chip-icon: #960f42;
+}
+
+.hero-chip:hover {
+  background: var(--hero-chip-background-hover);
+  border-color: var(--hero-chip-border-hover);
+  box-shadow: var(--hero-chip-shadow-hover);
+  transform: translateY(-1px);
+}
+
+.hero-chip__icon {
+  color: var(--hero-chip-icon);
+  display: flex;
+  align-items: center;
+}
+
+/* Heading and text */
+.hero-section__title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+  font-size: clamp(40px, 6.2vw, 72px);
+  line-height: 1.04;
+  letter-spacing: -.5px;
+  margin: 0 0 20px;
+}
+
+.hero-section__name {
+  font-style: italic;
+  background: linear-gradient(100deg, var(--accent-text), var(--accent2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-section__tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(19px, 2.2vw, 24px);
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--text);
+  max-width: 580px;
+  margin: 0 auto 10px;
+  letter-spacing: .1px;
+}
+
+.hero-section__description {
+  font-size: 15px;
+  line-height: 1.72;
+  color: var(--text2);
+  max-width: 620px;
+  margin: 0 auto 36px;
+  font-weight: 300;
+}
+
+/* Action buttons */
+.hero-section__actions {
+  display: flex;
+  gap: 13px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-section__primary-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 14px 26px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-family: 'Sora', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--btn-fg);
+  background: var(--btn-bg);
+  box-shadow: 0 12px 36px rgba(255,210,228,.3);
+  transition: .3s;
+  transform: none;
+}
+
+.hero-section__primary-button:hover {
+  box-shadow: 0 18px 48px rgba(255,210,228,.45);
+  transform: translateY(-2px);
+}
+
+.hero-section__resume-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 14px 24px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: 'Sora', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  background: var(--glass-soft);
+  border: 1px solid var(--border2);
+  backdrop-filter: blur(12px);
+  transition: .3s;
+  transform: none;
+}
+
+.hero-section__resume-button:hover {
+  transform: translateY(-2px);
+}

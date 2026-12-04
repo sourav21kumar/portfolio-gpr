@@ -1,0 +1,52 @@
+<section #hero class="hero-section">
+  <app-hero-lotus />
+
+  <div #content data-stem-avoid="block" class="hero-section__content">
+    <div #photo class="hero-section__photo">
+      <div class="hero-photo-float hero-section__photo-frame">
+        <div class="hero-section__photo-clip">
+          <img
+            class="hero-section__photo-image"
+            [src]="profile.portrait"
+            [alt]="profile.name"
+            width="240"
+            height="240"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-section__text">
+      <div class="hero-section__chips">
+        @for (chip of roleChips; track chip.id) {
+          <div class="hero-chip">
+            <span class="hero-chip__icon">
+              @if (chip.isCode) {
+                <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="5 3.5 1.5 8 5 12.5" />
+                  <polyline points="11 3.5 14.5 8 11 12.5" />
+                </svg>
+              } @else {
+                <svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor">
+                  <path d="M8 1 L9.2 6.2 L14.5 7 L10.2 11 L11.4 16.2 L8 13.5 L4.6 16.2 L5.8 11 L1.5 7 L6.8 6.2 Z" transform="scale(0.82) translate(1, 0)" />
+                </svg>
+              }
+            </span>{{ chip.label }}</div>
+        }
+      </div>
+
+      <h1 class="hero-section__title">Hey, I'm <span class="hero-section__name">{{ profile.name }}.</span></h1>
+
+      <p class="hero-section__tagline">Software engineer by discipline, storyteller by heart.</p>
+
+      <p class="hero-section__description">On one side, I build scalable digital experiences; on the other, I create stories that capture ideas, emotions, and everyday inspiration.</p>
+
+      <div class="hero-section__actions">
+        <button type="button" class="hero-section__primary-button" (click)="journeyClick.emit()">Explore my journey →</button>
+        <button type="button" class="hero-section__resume-button" (click)="downloadResume()">Download Resume</button>
+      </div>
+    </div>
+  </div>
+</section>
