@@ -1,0 +1,12 @@
+<section class="cr-stats-wrap" aria-label="Instagram stats">
+  <div appReveal>
+    <dl appCountUp class="cr-stats">
+      @for (stat of stats(); track stat.id) {
+        <div class="cr-stat">
+          <dt class="cr-stat__label">{{ stat.label }}</dt>
+          <dd class="cr-stat__value" [attr.data-count-to]="stat.numericValue">{{ stat.displayText }}</dd>
+        </div>
+      }
+    </dl>
+  </div>
+</section>

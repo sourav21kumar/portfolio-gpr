@@ -1,0 +1,45 @@
+<section class="cr-videos" aria-labelledby="cr-videos-heading">
+  <div appReveal class="cr-videos__head">
+    <h2 id="cr-videos-heading" class="cr-h2">Stories I couldn't keep still</h2>
+    <p class="cr-videos__sub">Short clips from the in-between. The mornings, the late builds, the quiet frames worth remembering.</p>
+  </div>
+
+  <ul
+    #grid
+    class="cr-grid"
+    data-cstem="grid"
+    [style.gap.px]="tileGap"
+    [style.grid-template-columns]="'repeat(' + layout().columns + ', minmax(0, 1fr))'"
+    [style.grid-auto-rows.px]="layout().rowHeight || 240"
+  >
+    @for (tile of tiles(); track tile.video.code) {
+      <li class="cr-tile" [style.grid-column]="'span ' + tile.columns" [style.grid-row]="'span ' + tile.rows">
+        @if (tile.crop; as crop) {
+          <iframe
+            class="cr-tile__frame"
+            [attr.src]="tile.source"
+            [title]="'Instagram video: ' + tile.video.caption"
+            scrolling="no"
+            loading="lazy"
+            allowtransparency="true"
+            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture"
+            [style.width.px]="crop.width"
+            [style.height.px]="crop.height"
+            [style.left.px]="crop.left"
+            [style.top.px]="crop.top"
+          ></iframe>
+        }
+        <div class="cr-tile__caption">
+          <p class="cr-tile__text">{{ tile.video.caption }}</p>
+          @if (tile.video.views) {
+            <p class="cr-tile__views">▶ {{ tile.video.views }} views</p>
+          }
+        </div>
+      </li>
+    }
+  </ul>
+
+  <div class="cr-videos__more">
+    <a class="cr-btn cr-btn--secondary" [href]="profileUrl" target="_blank" rel="noopener noreferrer">Watch all on Instagram →</a>
+  </div>
+</section>

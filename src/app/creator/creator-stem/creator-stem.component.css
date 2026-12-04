@@ -1,0 +1,18 @@
+/* ── Stem ───────────────────────────────────────────────────────── */
+.cr-stem {
+  position: absolute; top: 0; left: 0; width: 100%; z-index: 1; pointer-events: none; overflow: visible;
+}
+.cr-stem__path {
+  fill: none; stroke: var(--stem); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 1000; stroke-dashoffset: 1000;
+  filter: drop-shadow(0 0 4px var(--stem-glow));
+}
+.cr-stem__lotus {
+  position: absolute; z-index: 3; pointer-events: none;
+  opacity: 0; transform: translateY(6px); transition: opacity .6s ease, transform .6s ease;
+}
+.cr-stem__lotus.is-shown { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cr-stem__lotus { transition: none; transform: none; }
+}

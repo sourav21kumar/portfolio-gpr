@@ -1,0 +1,36 @@
+/* ── Backdrop (fixed, behind content) ─────────── */
+.cr-backdrop {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: var(--bg-gradient);
+}
+.cr-main { position: relative; z-index: 2; min-height: 100vh; overflow: hidden; color: var(--ink); }
+.cr-main > section, .cr-main > footer { position: relative; z-index: 2; }
+/* NOTE: Each section is in a component host element with display: contents. This rule finds the section there. */
+.cr-main > * > section, .cr-main > * > footer { position: relative; z-index: 2; }
+
+/* ── Buttons ────────────────────────────────────────────────────── */
+.cr-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  min-height: 46px; padding: 12px 26px; border-radius: 999px; cursor: pointer;
+  font-family: 'Sora', sans-serif; font-size: 14px; font-weight: 600; text-decoration: none;
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, background-color .25s ease;
+}
+.cr-btn--primary { color: var(--btn-primary-text); background: var(--btn-primary); border: 0; box-shadow: var(--btn-primary-glow); }
+.cr-btn--secondary {
+  color: var(--btn-secondary-text); background: var(--btn-secondary-bg);
+  border: 1px solid var(--chip-border); font-weight: 500;
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+.cr-btn:hover { transform: translateY(-2px); }
+.cr-btn--secondary:hover { border-color: var(--accent); }
+.cr-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* ── Small screens ──────────────────────────────────────────────── */
+@media (max-width: 639px) {
+  .cr-btn { font-size: 13px; padding: 12px 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cr-btn { transition: box-shadow .2s ease, border-color .2s ease; }
+  .cr-btn:hover { transform: none; }
+}

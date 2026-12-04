@@ -1,1 +1,10 @@
-<main>CreatorPageComponent</main>
+<div class="cr-backdrop" aria-hidden="true"></div>
+<app-floating-lights [isLightTheme]="themeService.isLightTheme()" />
+<main class="cr-main">
+  <app-creator-stem />
+  <app-creator-hero (switchMode)="modeService.switchMode()" />
+  <app-creator-stats [stats]="stats" />
+  <app-video-grid [videos]="videos" />
+  <app-creator-quote />
+  <app-site-footer [isCreatorMode]="true" />
+</main>

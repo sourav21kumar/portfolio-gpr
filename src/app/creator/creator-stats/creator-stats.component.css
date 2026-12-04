@@ -1,0 +1,23 @@
+/* ── Stats ──────────────────────────────────────────────────────── */
+.cr-stats-wrap { max-width: 640px; margin: 0 auto; padding: 22px clamp(20px, 6vw, 90px) 70px; }
+.cr-stats {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0;
+  background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 22px;
+  box-shadow: var(--card-shadow); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+}
+.cr-stat {
+  display: flex; flex-direction: column-reverse; align-items: center; gap: 6px;
+  padding: 24px 12px 22px; text-align: center;
+}
+.cr-stat + .cr-stat { border-left: 1px solid var(--line); }
+.cr-stat__value {
+  margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; line-height: 1;
+  font-size: clamp(32px, 4.4vw, 46px); color: var(--accent-strong); text-shadow: var(--stat-glow);
+}
+.cr-stat__label { font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: .2px; }
+
+/* ── Small screens ──────────────────────────────────────────────── */
+@media (max-width: 639px) {
+  .cr-stat { padding: 18px 6px 16px; }
+  .cr-stat__label { font-size: 12px; }
+}

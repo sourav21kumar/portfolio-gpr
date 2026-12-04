@@ -1,0 +1,31 @@
+<section class="cr-hero">
+  <div appReveal revealFrom="translateY(10px)" data-cstem="start" class="cr-hero__lotus">
+    <app-lotus-icon [size]="64" />
+  </div>
+
+  <div appReveal revealFrom="scale(.85)" class="cr-photo">
+    <img
+      [src]="profile.creatorPortrait"
+      [alt]="profile.name"
+      width="150"
+      height="150"
+      loading="eager"
+      fetchpriority="high"
+    />
+  </div>
+
+  <h1 class="cr-name">Gayani, on screen</h1>
+
+  <div appReveal>
+    <a class="cr-handle" [href]="profile.links.instagram" target="_blank" rel="noopener noreferrer">{{ profile.links.instagramHandle }}</a>
+  </div>
+
+  <div appReveal>
+    <p class="cr-bio">I write code for a living and film life for the love of it. Unscripted, unfiltered, entirely me. ✿</p>
+  </div>
+
+  <div appReveal class="cr-hero__ctas">
+    <a class="cr-btn cr-btn--primary" [href]="profile.links.instagram" target="_blank" rel="noopener noreferrer">Follow on Instagram</a>
+    <button type="button" class="cr-btn cr-btn--secondary" (click)="switchMode.emit()">← Meet the developer behind the stories</button>
+  </div>
+</section>
